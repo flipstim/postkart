@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Postkart</title>
+<meta name="claude:search" content="Postkart, un jeu de course de karts en 3D dans le navigateur, où chaque circuit est une carte postale. Premier circuit : le miroir d'eau et la place de la Bourse à Bordeaux. On choisit un des sept pilotes du Sud-Ouest, on dérape sur l'eau, on utilise objets et pouvoirs, et on bascule dans le reflet de la ville. Rendu réaliste et cinématographique, proche des jeux de kart arcade. Prototype du studio Flipstim.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+@font-face{font-family:"Lilita One";src:url(fonts/lilita-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;font-weight:600;src:url(fonts/nunito-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;font-weight:800;src:url(fonts/nunito-800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fonts/barlow-condensed-700.woff2) format("woff2");font-display:swap}
+</style>
+<style>
+:root{color-scheme:light;--ink:#1d2f3a;--sand:#ffe9c2;--wine:#8e1f3c;--gold:#ffbe3d;--water:#0f6f7c;--d:'Lilita One','Arial Rounded MT Bold',sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#1a1d24;color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+.lay{position:fixed;inset:0;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Vue de la course"></canvas>
+
+<style>
+#menu{display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(10px,3vh,26px);pointer-events:none;color:#fff;background:linear-gradient(90deg,rgba(8,10,14,.72),rgba(8,10,14,.35) 38%,transparent 62%)}
+#menu>*{pointer-events:auto;width:min(100%,440px)}#menu>header{width:auto}
+h1{font:400 clamp(46px,7.4vw,88px)/.92 var(--d);margin:0;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45);white-space:nowrap}
+#logo{display:flex;align-items:center;gap:clamp(6px,1vw,14px)}#logo svg{flex:none;width:clamp(96px,11.500vw,150px);height:auto}#menu header p{margin:8px 0 0;font-size:17px;max-width:38ch;color:#efe8da}
+#sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px}
+#tabs button{min-height:44px;border-bottom:3px solid rgba(255,255,255,.25);font:400 clamp(15px,1.5vw,18px)/1 var(--d);padding:4px;color:#d9d2c5}
+#tabs button[aria-pressed=true]{border-color:var(--gold);color:#fff}
+#who h2{font:400 26px/1.05 var(--d);margin:0 0 5px}#who p{margin:0;font-size:15.5px;color:#e9e3d6}#who p b{font-weight:800;color:var(--gold)}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px}
+.st{display:grid;grid-template-columns:5.7em 1fr;align-items:center;font-size:14px;line-height:1.4}
+.st i{height:4px;background:rgba(255,255,255,.22);overflow:hidden}.st i::after{content:"";display:block;height:100%;width:var(--v);background:#fff;transition:width .25s}
+#go{display:flex;gap:12px;align-items:stretch}
+#lvl{display:flex;flex:1;background:rgba(255,255,255,.12);border-radius:12px;padding:4px}
+#lvl button{flex:1;min-height:44px;border-radius:9px;font-weight:800;font-size:15px}#lvl button[aria-pressed=true]{background:rgba(255,255,255,.92);color:var(--ink)}
+#start,.big{background:var(--gold);color:var(--ink);border-radius:12px;font:400 23px/1 var(--d);min-height:52px;padding:0 28px}
+#start:active,.big:active{transform:scale(.97)}#start:disabled{font-size:17px;background:rgba(255,255,255,.85)}
+#keys,#foot{margin:0;font-size:14px;color:#cfc8ba}#foot{display:flex;gap:22px;margin-top:-10px}#foot button,#foot a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:36px}
+@media(max-width:720px){#menu{background:linear-gradient(0deg,rgba(8,10,14,.88) 30%,rgba(8,10,14,.3) 62%,transparent);justify-content:space-between}#menu>*{width:100%}}
+@media(max-width:440px){#menu header p{display:none}#go{flex-direction:column}#lvl{flex:none}#foot{justify-content:space-between}}
+@media(max-height:680px){#menu{gap:10px}#sheet{gap:10px}#logo svg{width:112px}h1{font-size:clamp(44px,6vw,64px)}#keys{font-size:13px;line-height:1.35}}
+@media(max-height:560px){h1{font-size:40px}#menu header p,#keys{display:none}#menu{gap:6px}#sheet{gap:8px}#who h2{font-size:20px}#who p{font-size:14px;line-height:1.3}#foot{margin-top:-8px}#tabs button{min-height:34px;border-bottom-width:2px;font-size:14px}#stats{gap:0 20px}.st{font-size:13px;line-height:1.25}#go{gap:8px}#start{min-height:46px}#menu header{display:none}}
+</style>
+<section id="menu" class="lay">
+ <header><div id="logo"><h1>Postkart</h1><svg viewBox="0 0 140 104" aria-hidden="true"><defs><mask id="pf"><rect x="8" y="8" width="74" height="88" fill="#fff"/><rect x="8" y="8" width="74" height="88" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 9"/></mask><clipPath id="vg"><rect x="16" y="16" width="58" height="60"/></clipPath></defs>
+<g transform="rotate(4 45 52)"><g mask="url(#pf)"><rect x="8" y="8" width="74" height="88" fill="#f8efdb"/><g clip-path="url(#vg)"><rect x="16" y="16" width="58" height="60" fill="#f2a65a"/><circle cx="60" cy="31" r="7" fill="#fff0c4"/><path d="M16 50V37h9l2-4h8l2 4h4l4-9 4 9h4l2-4h8l2 4h9v13z" fill="#7d1a33"/><g fill="#ffd98a"><path d="M20 41h3v5h-3zM28 41h3v5h-3zM36 41h3v5h-3zM43.5 40h3v6h-3zM51 41h3v5h-3zM59 41h3v5h-3zM67 41h3v5h-3z"/></g><rect x="16" y="50" width="58" height="26" fill="#0f5f6d"/><path d="M16 50v10h9l2 3h8l2-3h4l4 7 4-7h4l2 3h8l2-3h9V50z" fill="#7d1a33" opacity=".55"/><path d="M36 69q0-6 5-6h9q5 0 5 6z" fill="#ffbe3d"/><circle cx="45.5" cy="59" r="4.5" fill="#f8efdb"/><circle cx="37" cy="70" r="4" fill="#15181c"/><circle cx="54" cy="70" r="4" fill="#15181c"/></g><text x="45" y="89" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="11.5" fill="#1d2f3a">SUD-OUEST</text></g></g>
+<g fill="none" stroke="#fff" stroke-width="2" opacity=".92"><circle cx="98" cy="50" r="27"/><circle cx="98" cy="50" r="18"/></g><path id="cc" d="M76.5 50a21.5 21.5 0 1 1 43 0a21.5 21.5 0 1 1-43 0" fill="none"/><g fill="#fff" font-family="'Barlow Condensed',sans-serif" font-weight="700"><text font-size="7.5" letter-spacing=".6"><textPath href="#cc" startOffset="3%">BORDEAUX</textPath></text><text font-size="7.5" letter-spacing=".6"><textPath href="#cc" startOffset="53%">FLIPSTIM</textPath></text><text x="98" y="54" text-anchor="middle" font-size="12">N° 1</text></g></svg></div><p>Une carte postale par circuit. Premier arrêt : le miroir d’eau de Bordeaux, et son reflet.</p></header>
+ <div id="sheet">
+  <div id="tabs" role="group" aria-label="Pilote"></div>
+  <div id="who"><h2></h2><p></p></div>
+  <div id="stats"></div>
+  <div id="go"><div id="lvl" role="group" aria-label="Difficulté"></div><button id="start" disabled>Chargement…</button></div>
+  <p id="keys"></p><p id="foot"><button id="bQ"></button><a href="credits.html" target="_blank" rel="noopener">Crédits</a></p>
+ </div>
+</section>
+
+<style>
+#hud{pointer-events:none;color:#fff;font-family:var(--d);text-shadow:0 2px 0 #1b3440,0 0 3px #1b3440,0 0 9px rgba(20,45,60,.75)}
+#pos{position:absolute;left:18px;top:14px;font-size:clamp(50px,9vw,84px);line-height:.9}#pos small{font-size:.38em}
+#lap{position:absolute;left:20px;top:calc(18px + clamp(50px,9vw,84px));font-size:20px;line-height:1.25}
+#cyc{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(12,16,20,.62);border-radius:14px;padding:7px 16px 9px;font-size:18px;text-align:center;min-width:156px;text-shadow:none}
+#cyc i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:5px;overflow:hidden}#cyc i b{display:block;height:100%;background:#7fe3e6;transform-origin:0 50%}
+#cyc.f i b{background:#fff}#cyc.d i b{background:var(--gold)}
+#map{position:absolute;right:62px;top:12px;width:120px;height:120px}
+#sys{position:absolute;right:12px;top:12px;display:grid;gap:8px;pointer-events:auto}
+#sys button{width:44px;height:44px;border-radius:12px;background:rgba(12,16,20,.62);display:grid;place-items:center}#sys svg{width:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#msg{position:absolute;left:0;right:0;top:15%;text-align:center;font-size:clamp(34px,8vw,76px);line-height:1;opacity:0;transition:opacity .25s;padding:0 12px}#msg.on{opacity:1}
+#tip{position:absolute;left:0;right:0;top:calc(15% + 84px);text-align:center;font-size:clamp(17px,3vw,23px);opacity:0;transition:opacity .3s;padding:0 20px}#tip.on{opacity:1}
+#pad{position:absolute;right:16px;bottom:16px;width:236px;height:196px}
+#pad button{position:absolute;border-radius:50%;pointer-events:auto;color:#fff;font:400 15px/1 var(--d);display:grid;place-items:center;align-content:center;gap:3px;background:rgba(12,16,20,.62);width:78px;height:78px;touch-action:none}
+#pad button::before{content:"";position:absolute;inset:0;border-radius:50%;padding:6px;background:conic-gradient(var(--rc,var(--gold)) calc(var(--p,0)*360deg),rgba(255,255,255,.22) 0);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#pad button.ok{background:var(--rb,var(--wine))}#pad button:active{transform:scale(.94)}
+#pad kbd{font:800 13px/1 Nunito,sans-serif;opacity:.85}
+#pad svg{width:34px;height:34px}
+#bD{right:0;bottom:0;width:98px!important;height:98px!important;font-size:18px!important;--rc:#fff}#bF{right:104px;bottom:0;--rc:#7fe3e6;--rb:#0f6f7c}#bI{right:4px;bottom:106px}#bP{right:92px;bottom:88px}
+#stick{position:absolute;width:120px;height:56px;border-radius:28px;background:rgba(18,40,50,.4);left:34px;bottom:44px}#stick b{position:absolute;left:36px;top:4px;width:48px;height:48px;border-radius:50%;background:#fff;opacity:.85}
+.touch #pad kbd{display:none}body:not(.touch) #stick{display:none}
+body:not(.touch) #pad{transform:scale(.86);transform-origin:100% 100%}
+#beret{position:absolute;left:-12%;right:-12%;top:-20%;height:88%;background:#1a1d28;border-radius:0 0 50% 50%/0 0 62% 62%;transform:translateY(-110%);transition:transform .3s}#beret.on{transform:none}
+#splash{position:fixed;inset:0;background:#c8f3f1;opacity:0}
+@media(max-width:620px){#cyc{top:auto;left:18px;transform:none;top:142px;min-width:128px;font-size:16px;padding:6px 12px 8px}#map{width:92px;height:92px}}
+</style>
+<section id="hud" class="lay" hidden>
+ <div id="splash"></div><div id="beret"></div>
+ <div id="pos">1<small>er</small></div><div id="lap"></div>
+ <div id="cyc"><span></span><i><b></b></i></div>
+ <canvas id="map" width="240" height="240"></canvas>
+ <div id="sys"><button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="bSnd" aria-label="Son"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path class="w" d="M17 9q2 3 0 6"/></svg></button></div>
+ <div id="msg" role="status"></div><div id="tip"></div>
+ <div id="stick"><b></b></div>
+ <div id="pad"><button id="bI" aria-label="Objet"></button><button id="bP">Pouvoir<kbd>R</kbd></button><button id="bF">Reflet<kbd>F</kbd></button><button id="bD">Déraper<kbd>Espace</kbd></button></div>
+</section>
+
+<style>
+.dlg{display:grid;place-items:center;background:rgba(8,10,14,.35)}
+.dlg>div{background:rgba(12,15,20,.86);color:#fff;border-radius:18px;padding:22px;width:min(100%,430px)}
+.dlg h2{font:400 36px/1.05 var(--d);margin:0 0 10px}.dlg ol{list-style:none;margin:0 0 12px;padding:0}
+.dlg li{display:grid;grid-template-columns:30px 1fr auto;padding:8px 10px;border-radius:10px;font-weight:800}.dlg li.me{background:var(--wine);color:#fff}
+.dlg p{margin:0 0 14px}.dlg .row{display:flex;gap:10px;flex-wrap:wrap}.dlg .row button{flex:1 1 150px}.alt{min-height:52px;border-radius:12px;background:rgba(255,255,255,.16);font-weight:800}
+</style>
+<style>
+#cine{pointer-events:none;color:#fff;padding:0}#cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:11.5vh;background:#000}#cine::before{top:0}#cine::after{bottom:0}
+#cine div{position:absolute;left:max(24px,6vw);bottom:15vh;opacity:0;transition:opacity .5s;text-shadow:0 1px 14px rgba(0,0,0,.65)}#cine b{display:block;font:400 clamp(30px,5.4vw,60px)/1 var(--d)}#cine span{font-size:clamp(16px,2vw,20px)}
+#cine[data-s="1"] .a,#cine[data-s="3"] .b{opacity:1}#cine p{position:absolute;right:20px;bottom:calc(5.7vh - 11px);margin:0;font-size:14px;z-index:1;color:#d8d2c6}
+#end li{padding:6px 10px}@media(max-height:560px){#end>div{padding:10px 16px}#end h2{font-size:22px;margin:0 0 4px}#end li{padding:1px 10px;font-size:14px}#end ol,#end p{margin:0 0 6px;font-size:14px}#end .row{flex-wrap:nowrap}#end .big,#end .alt{min-height:44px;font-size:16px;padding:0 10px}}
+</style>
+<section id="cine" class="lay" hidden data-s="1"><div class="a"><b>Miroir d’eau</b><span>Bordeaux, place de la Bourse, au lever du soleil</span></div><div class="b"><b></b><span></span></div><p>Touche l’écran ou une touche pour passer</p></section>
+<section id="end" class="lay dlg" hidden><div><h2></h2><ol></ol><p></p><div class="row"><button class="big" id="again">Rejouer</button><button class="alt" id="back">Changer de pilote</button></div></div></section>
+<section id="pause" class="lay dlg" hidden><div><h2>Pause</h2><p id="help"></p><div class="row"><button class="big" id="resume">Reprendre</button><button class="alt" id="quit">Quitter la course</button></div></div></section>
+
+<script src="vendor/three.min.js"></script>
+<script src="data.js"></script><script src="build.js"></script><script src="boot.js"></script>
+</body></html>

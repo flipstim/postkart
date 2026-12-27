@@ -21,3 +21,7 @@ build/
 *.so
 *.dylib
 *.exe
+
+# Local release bundles
+/postkart/
+/postkart-*.zip
