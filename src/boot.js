@@ -1,0 +1,9 @@
+// Chargement : matières, ciels, ville ; puis le jeu.
+const A={},COARSE=matchMedia('(pointer:coarse)').matches;
+let HQ=(()=>{try{const v=localStorage.getItem('mk_hq');return v===null?!COARSE:v==='1'}catch(e){return !COARSE}})();
+(async()=>{const btn=document.getElementById('start'),TOT=9277214;let got=0;const prog=n=>{got+=n;btn.textContent='Chargement '+Math.min(99,got/TOT*100|0)+' %'};
+ const get=async(u,k)=>{const r=await fetch('assets/'+u);if(!r.ok)throw Error(u);if(!r.body||k==='json')return r[k]();const rd=r.body.getReader(),ps=[];for(;;){const{done,value}=await rd.read();if(done)break;ps.push(value);prog(value.length)}const b=new Blob(ps);return k==='blob'?b:b.arrayBuffer()};
+ const img=async u=>createImageBitmap(await get(u,'blob'),{premultiplyAlpha:'none',colorSpaceConversion:'none'});
+ try{const[jb,pil,c,n,s0,s1,lv,bk]=await Promise.all([get('ville.json','arrayBuffer'),get('pilotes.json','arrayBuffer'),img('c.webp'),img('n.webp'),img('jour.webp'),img('crep.webp'),img('leaves.webp'),img('bark.webp')]);const j=JSON.parse(new TextDecoder().decode(jb)),q=atob(j.b),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);delete j.b;const b=u.buffer;A.pil=JSON.parse(new TextDecoder().decode(pil));Object.assign(A,{j,b,c,n,sky:[s0,s1],leaves:lv,bark:bk})}catch(e){btn.textContent='Recharge la page : ville introuvable';console.error(e);return}
+ btn.textContent='Préparation…';await Promise.race([Promise.all([document.fonts.load("88px 'Lilita One'",'POSTKART'),document.fonts.load("700 50px 'Barlow Condensed'",'QUINCONCES')]).catch(()=>0),new Promise(r=>setTimeout(r,2500))]);await new Promise(r=>setTimeout(r,30));
+ for(const f of['world','karts','audio','post','game'])await new Promise((ok,ko)=>{const s=document.createElement('script');s.src=f+'.js';s.onload=ok;s.onerror=ko;document.body.append(s)})})();

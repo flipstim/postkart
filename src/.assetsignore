@@ -1,0 +1,2 @@
+# Fichiers de src/ que Wrangler ne met pas en ligne : ils servent à fabriquer les assets, pas à jouer.
+/tools/
