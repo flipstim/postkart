@@ -23,7 +23,7 @@ const LEVELS=[{n:'Balade',k:.89},{n:'Course',k:.965},{n:'Furie',k:1.02}];
 // --- Circuits. pts : [x, z, hauteur, dévers], avant échelle s ; cut : entrée et sortie du raccourci ; lim : largeur roulable au-delà de la piste
 const CIRCUITS={
  bordeaux:{n:1,nom:'Miroir d’eau',ville:'Bordeaux',script:'bordeaux',s:1.7,lim:0,eau:1,
-  sous:'Une carte postale par circuit. Premier arrêt : le miroir d’eau de Bordeaux, et son reflet.',film:'Bordeaux, place de la Bourse, au lever du soleil',astuce:'Dans le reflet, un raccourci passe devant la fontaine',jauge:['Reflet','Surface'],
+  cachet:'BORDEAUX',sous:'Au lever du jour, devant la place de la Bourse. Quand le miroir est plein, on bascule dans le reflet de la ville.',film:'Bordeaux, place de la Bourse, au lever du soleil',astuce:'Dans le reflet, un raccourci passe devant la fontaine',jauge:['Reflet','Surface'],
   aide:'F : reflet.',
   // Tracé : le long de la Garonne, puis tour de la fontaine sur la place
   pts:[[12,56],[42,50],[72,57],[97,45],[96,22],[74,13],[50,14],[36,-4],[34,-28],[38,-56],[30,-88],[0,-103],[-30,-88],[-38,-56],[-34,-28],[-36,-4],[-50,14],[-74,13],[-96,22],[-97,45],[-72,55],[-30,56]],cut:[[36,-58],[-36,-58]],
@@ -32,7 +32,7 @@ const CIRCUITS={
   pal:[{fog:[.62,.70,.80],mist:[.93,.90,.86],dir:[1,.80,.55],di:4.6,env:.62,night:0,gnd:[.36,.31,.24],k:.55149,su:.59519,st:1.55,sk:1.0,warm:[1.35,.66,.24],exp:1.12,riv:[.20,.145,.08]},
    {fog:[.34,.33,.46],mist:[.40,.42,.55],dir:[1,.42,.22],di:.75,env:.40,night:1,gnd:[.10,.09,.12],k:1.48814,su:.64045,st:1,sk:.42,warm:[1.0,.38,.12],exp:1.18,riv:[.10,.08,.07]}]},
  pilat:{n:2,nom:'Dune du Pilat',ville:'La Teste-de-Buch',script:'dune',s:.82,lim:6,eau:0,
-  sous:'Deuxième carte postale : la dune du Pilat, entre l’océan et la forêt des Landes.',film:'Entre l’océan et la forêt des Landes, un jour de grand vent',astuce:'Surfe sur le sable pour couper tout droit vers la crête',jauge:['Surf','Surf'],
+  cachet:'LA DUNE',sous:'Du sable, des pentes et un vent qui déplace les bosses, entre l’océan et la forêt.',film:'Entre l’océan et la forêt des Landes, un jour de grand vent',astuce:'Surfe sur le sable pour couper tout droit vers la crête',jauge:['Surf','Surf'],
   aide:'F : surf de sable, pour couper hors piste sans ralentir.',
   // Plage, montée en lacets, crête, plongeon dans la forêt, remontée, grande descente vers l'océan
   pts:[[-40,-205,1.3,.055],[60,-207,1.25,.055],[150,-205,1.4,.05],[225,-190,2.7,.02],[268,-145,7],[262,-92,13],[215,-62,19],[150,-72,25],[92,-82,31],[48,-58,36],[42,-12,42],[80,22,48],[130,42,53],[172,72,50],[196,112,33],[186,152,19],[140,176,15],[80,166,14],[25,180,14.5],[-35,172,14],[-92,184,16],[-150,168,22],[-190,124,33],[-205,76,45],[-196,30,53],[-205,-20,46],[-228,-75,30],[-246,-130,13],[-228,-182,3.6,.02],[-170,-203,1.6,.045],[-105,-205,1.3,.055]],cut:[[158,-70],[116,38]],
@@ -40,7 +40,7 @@ const CIRCUITS={
   sun:[-.52,.56,.60],ombre:{r:[300,250],c:[10,20,-25]},
   pal:[{fog:[.56,.68,.82],mist:[.86,.74,.56],dir:[1,.90,.74],di:4.4,env:.74,night:0,gnd:[.44,.47,.50],k:.55149,su:.59519,st:1.35,sk:1.05,warm:[.55,.42,.26],exp:1.10,fd:.00062,bleu:1}]},
  biarritz:{n:3,nom:'Biarritz',ville:'Biarritz',script:'biarritz',s:1,lim:1.5,dur:1,entree:48,eau:0,dip:3.6,mer:-104,rac:'Par la plage',
-  sous:'Troisième carte postale : Biarritz, sa Grande Plage et le Rocher de la Vierge.',film:'La Grande Plage, un soir de grande marée',astuce:'À marée basse, coupe par la plage, devant le casino',jauge:['Surf','Surf'],
+  cachet:'BIARRITZ',sous:'La Grande Plage s’ouvre à marée basse et se referme quand la mer monte.',film:'La Grande Plage, un soir de grande marée',astuce:'À marée basse, coupe par la plage, devant le casino',jauge:['Surf','Surf'],
   aide:'F : surf, pour traverser la plage quand la mer est haute.',
   // Promenade, tour du casino, plateau de l'Atalaye, passerelle, Rocher de la Vierge, montée en ville, phare, descente vers la plage
   pts:[[104,-82,5.8],[76,-79,5.6],[40,-78,5.6],[10,-66,6],[-2,-34,7.4],[-22,-6,8.6],[-56,2,9.4],[-88,-12,9],[-102,-44,7.4],[-116,-80,6.4],[-150,-108,10],[-190,-128,15],[-224,-162,16.6],[-246,-204,17],[-264,-252,17.4],[-276,-292,17.6],[-306,-308,17.6],[-337,-293,17.6],[-345,-258,17.4],[-330,-210,17],[-306,-158,16.4],[-284,-112,18],[-262,-66,23],[-236,-18,29.5],[-190,26,35],[-126,48,37.5],[-60,60,38],[14,60,36.5],[84,52,37],[150,46,41],[206,28,45.5],[236,-12,46],[234,-60,39],[212,-98,27.5],[172,-108,14.5],[136,-93,7.4]],cut:[[54,-79],[-119,-84]],
@@ -49,7 +49,7 @@ const CIRCUITS={
   sun:[-.62,.50,-.60],ombre:{r:[355,245],c:[-45,15,-95]},
   pal:[{fog:[.70,.72,.76],mist:[.86,.80,.74],dir:[1,.78,.50],di:4.9,env:.70,night:0,gnd:[.40,.42,.44],k:.55149,su:.59519,st:1.35,sk:1.05,warm:[1.05,.60,.28],exp:1.08,fd:.00058,bleu:1}]}};
 Object.assign(CIRCUITS,{bayonne:{n:4,nom:'Bayonne',ville:'Bayonne',script:'bayonne',s:1.25,lim:-1.7,eau:0,dip:.2,dur:1,nuit:1,entree:48,mer:-190,riv:27,rac:'Par la ruelle',
-  sous:'Quatrième carte postale : les Fêtes de Bayonne, en blanc et rouge, à la tombée de la nuit.',film:'Les Fêtes, à la tombée de la nuit',astuce:'Quand on lâche les vaches, la ruelle s’ouvre : attention, elles arrivent en face',jauge:['Banda','Banda'],
+  cachet:'BAYONNE',sous:'En pleine nuit de fête, entre les maisons à colombages. Attention, les vaches sont lâchées.',film:'Les Fêtes, à la tombée de la nuit',astuce:'Quand on lâche les vaches, la ruelle s’ouvre : attention, elles arrivent en face',jauge:['Banda','Banda'],
   aide:'F : la banda, qui ouvre les portes de la ruelle et écarte les vaches.',vide:'Dérape pour rameuter la banda',fin:'La banda reprend son souffle',
   // Place de la Liberté, pont Mayou, Petit Bayonne, pont Pannecau, tour de la cathédrale, remparts
   pts:[[-100,-118,5.2],[-60,-118,5.3],[-24,-116,7.4],[18,-113,7.6],[60,-109,5.6],[108,-107,5.2],[152,-98,5.4],[186,-70,6],[197,-26,6.8],[184,16,7],[148,34,6.4],[106,38,6],[64,46,6.2],[24,48,8],[-20,50,8.2],[-56,47,7],[-92,61,10],[-130,73,14],[-168,62,17],[-188,28,18],[-184,-14,17.4],[-202,-54,14],[-196,-94,8.6],[-162,-116,5.8],[-132,-119,5.2]],cut:[[114,-106],[111,37.5]],
@@ -58,7 +58,7 @@ Object.assign(CIRCUITS,{bayonne:{n:4,nom:'Bayonne',ville:'Bayonne',script:'bayon
   sun:[.26,.93,-.24],ombre:{r:[300,215],c:[-5,8,-40]},
   pal:[{ciel:1,fog:[.105,.115,.20],mist:[.30,.26,.30],dir:[1,.66,.38],di:1.35,env:.62,night:1,gnd:[.05,.045,.06],k:1.48814,su:.64045,st:1,sk:.21,warm:[.30,.11,.06],exp:1.24,fd:.00135}]}});
 Object.assign(CIRCUITS,{landes:{n:5,nom:'Landes',ville:'Forêt des Landes',script:'landes',s:1.25,lim:2.6,eau:0,dip:0,entree:44,mer:-1e4,lac:[6,-78,104,33],rac:'Par la voie ferrée',echasses:1,
-  sous:'Cinquième carte postale : la forêt des Landes au petit matin, et le train de Marquèze.',film:'La forêt au lever du jour, entre pins et bruyère',astuce:'La voie ferrée coupe tout droit : écoute la cloche avant de t’y engager',jauge:['Échasses','Échasses'],
+  cachet:'LES LANDES',sous:'Les pins au petit matin, dans la brume. Gare au petit train, qui coupe la piste.',film:'La forêt au lever du jour, entre pins et bruyère',astuce:'La voie ferrée coupe tout droit : écoute la cloche avant de t’y engager',jauge:['Échasses','Échasses'],
   aide:'F : échasses, pour enjamber les fougères et les obstacles.',vide:'Dérape pour recharger les échasses',fin:'Tu redescends des échasses',
   // Bord de l'étang, dune boisée, passage à niveau, tour de l'airial, second passage, pare-feu
   pts:[[88,-126,6],[50,-125,6.2],[12,-131,7],[-26,-141,8.4],[-68,-139,11],[-108,-122,16],[-150,-111,19],[-188,-90,15],[-200,-58,10],[-176,-34,7],[-142,-17,6],[-110,0,6],[-82,22,6.4],[-68,54,7],[-62,88,8],[-34,110,9.4],[2,108,10],[28,84,8.4],[54,58,7],[82,26,6.2],[112,-1,6],[146,-24,6.6],[184,-38,9],[206,-68,11],[194,-102,9],[160,-121,7],[126,-126,6]],cut:[[-110,0],[112,-1]],
@@ -66,7 +66,7 @@ Object.assign(CIRCUITS,{landes:{n:5,nom:'Landes',ville:'Forêt des Landes',scrip
   sun:[.62,.44,-.42],ombre:{r:[295,215],c:[0,8,-20]},
   pal:[{fog:[.80,.76,.66],mist:[.92,.86,.74],dir:[1,.76,.46],di:5.4,env:.60,night:0,gnd:[.42,.40,.34],k:.55149,su:.59519,st:1.35,sk:1.0,warm:[1.15,.72,.34],exp:1.06,fd:.0036,bleu:1}]}});
 Object.assign(CIRCUITS,{toulouse:{n:6,nom:'Toulouse',ville:'Toulouse',script:'toulouse',s:1.25,lim:-.4,eau:0,dip:.01,dur:1,entree:15,mer:-1e4,canal:1,son:'brass',eaux:[[-340,-400,-198,400],[138,-400,162,400],[4,85,31,400]],rac:'Par l’écluse',
-  sous:'Sixième carte postale : Toulouse, la brique rose et les écluses du canal.',film:'La ville rose, en fin d’après-midi',astuce:'Écluse pleine : traverse tout droit. Écluse vide : les barrières se ferment',jauge:['Sirène','Sirène'],
+  cachet:'TOULOUSE',sous:'La ville rose, du Capitole au canal. L’écluse monte et descend avec les karts dedans.',film:'La ville rose, en fin d’après-midi',astuce:'Écluse pleine : traverse tout droit. Écluse vide : les barrières se ferment',jauge:['Sirène','Sirène'],
   aide:'F : la sirène, qui fait remplir l’écluse et lever les barrières.',vide:'Dérape pour recharger la sirène',fin:'La sirène se tait',
   // Capitole, pont du canal, tour du stade, second pont, pont flottant, quais de la Garonne
   pts:[[-40,-110,10],[0,-110,10],[36,-107,10],[66,-92,9.6],[92,-76,9.2],[120,-70,9],[162,-67,9],[196,-46,9],[211,-6,9.2],[200,32,9.2],[168,60,9],[120,70,9],[82,82,9],[44,92,9],[14,94,9],[-18,92,9],[-54,84,8.6],[-92,66,7.4],[-122,38,5.8],[-136,0,5.4],[-136,-44,5.6],[-120,-82,7.4],[-82,-105,9.6]],cut:[[120,-70],[120,70]],
@@ -75,7 +75,7 @@ Object.assign(CIRCUITS,{toulouse:{n:6,nom:'Toulouse',ville:'Toulouse',script:'to
   sun:[-.66,.46,.42],ombre:{r:[325,225],c:[20,8,-10]},
   pal:[{fog:[.80,.72,.68],mist:[.92,.82,.74],dir:[1,.74,.47],di:5.0,env:.70,night:0,gnd:[.46,.38,.33],k:.55149,su:.59519,st:1.35,sk:1.02,warm:[1.15,.62,.32],exp:1.08,fd:.0014,bleu:1}]}});
 Object.assign(CIRCUITS,{pic:{n:7,nom:'Pic du Midi',ville:'Pic du Midi',script:'pic',s:1,lim:-1,eau:0,dip:-7,dur:1,entree:15,mer:-1e4,canal:1,vol:1,rac:'En deltaplane',
-  sous:'Septième carte postale : le Pic du Midi, l’été, au-dessus des nuages.',film:'Le Pic du Midi, un matin d’été',astuce:'Au sommet, quand le vent porte, saute : l’aile se déplie toute seule',jauge:['Aile','Aile'],
+  cachet:'PIC DU MIDI',sous:'Des lacets jusqu’à l’observatoire, puis la descente en deltaplane, au-dessus des nuages.',film:'Le Pic du Midi, un matin d’été',astuce:'Au sommet, quand le vent porte, saute : l’aile se déplie toute seule',jauge:['Aile','Aile'],
   aide:'F : l’aile, qui allonge les sauts et permet de quitter le sommet même sans vent.',vide:'Dérape pour regonfler l’aile',fin:'L’aile se replie',
   // Col, lacets du versant sud, terrasse de l'observatoire, descente par l'ouest
   pts:[[-60,150,12],[0,152,12],[60,146,13],[112,124,16.5],[140,86,21.5],[128,48,27],[88,32,31.5],[40,40,36],[-2,30,40.5],[-18,2,44.5],[10,-24,49.5],[56,-24,54.5],[100,-30,59.5],[128,-62,65],[108,-98,70],[62,-112,73.5],[10,-113,75],[-40,-108,74],[-92,-110,67.5],[-138,-90,59.5],[-160,-46,50.5],[-148,0,42],[-170,44,33],[-172,92,24],[-140,132,16],[-100,148,12.8]],cut:[[-42,-108],[-138,133]],
