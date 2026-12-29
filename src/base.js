@@ -5,6 +5,8 @@ let sol=()=>0,mouille=(x,z)=>inBasin(x,z)?env.wet:0,surMonde=()=>{};
 let passe=()=>false;
 // Bêtes lâchées sur la piste, que les adversaires contournent : {s, d}
 let BETES=[];
+// Fond creusé sous l'eau, que la piste ne doit pas combler dans le terrain visible
+let creux=()=>1e9;
 // Consigne d'un circuit aux adversaires (s'arrêter au passage à niveau) : null ou l'accélérateur voulu
 let consigne=()=>null;
 const NOISE=`float h1(vec2 p){p=fract(p*vec2(.1031,.1030)+vec2(.11,.37));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.31+p.y*3.17);}

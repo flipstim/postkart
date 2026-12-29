@@ -65,7 +65,16 @@ Object.assign(CIRCUITS,{landes:{n:5,nom:'Landes',ville:'Forêt des Landes',scrip
   cycle:[{id:'d',n:'Voie libre',t:15,wet:0,fog:0,vent:0,d:'Le train est passé : la voie est libre'},{id:'h',n:'Train',t:13,wet:0,fog:0,vent:1,d:'La cloche sonne : le train arrive !'},{id:'f',n:'Brume',t:11,wet:0,fog:.24,vent:0,d:'La brume se lève, la voie est libre'}],
   sun:[.62,.44,-.42],ombre:{r:[295,215],c:[0,8,-20]},
   pal:[{fog:[.80,.76,.66],mist:[.92,.86,.74],dir:[1,.76,.46],di:5.4,env:.60,night:0,gnd:[.42,.40,.34],k:.55149,su:.59519,st:1.35,sk:1.0,warm:[1.15,.72,.34],exp:1.06,fd:.0036,bleu:1}]}});
-for(const c of['pilat','biarritz','bayonne','landes'])CIRCUITS[c].pal[1]=CIRCUITS[c].pal[0];
+Object.assign(CIRCUITS,{toulouse:{n:6,nom:'Toulouse',ville:'Toulouse',script:'toulouse',s:1.25,lim:-.4,eau:0,dip:.01,dur:1,entree:15,mer:-1e4,canal:1,son:'brass',eaux:[[-340,-400,-198,400],[138,-400,162,400],[4,85,31,400]],rac:'Par l’écluse',
+  sous:'Sixième carte postale : Toulouse, la brique rose et les écluses du canal.',film:'La ville rose, en fin d’après-midi',astuce:'Écluse pleine : traverse tout droit. Écluse vide : les barrières se ferment',jauge:['Sirène','Sirène'],
+  aide:'F : la sirène, qui fait remplir l’écluse et lever les barrières.',vide:'Dérape pour recharger la sirène',fin:'La sirène se tait',
+  // Capitole, pont du canal, tour du stade, second pont, pont flottant, quais de la Garonne
+  pts:[[-40,-110,10],[0,-110,10],[36,-107,10],[66,-92,9.6],[92,-76,9.2],[120,-70,9],[162,-67,9],[196,-46,9],[211,-6,9.2],[200,32,9.2],[168,60,9],[120,70,9],[82,82,9],[44,92,9],[14,94,9],[-18,92,9],[-54,84,8.6],[-92,66,7.4],[-122,38,5.8],[-136,0,5.4],[-136,-44,5.6],[-120,-82,7.4],[-82,-105,9.6]],cut:[[120,-70],[120,70]],
+  ponts:[[132,-87.5,169,-86],[170,83,131,88],[36,116,-2,116.5]],
+  cycle:[{id:'d',n:'Écluse pleine',t:16,wet:0,fog:0,vent:0,d:'L’écluse est pleine : la voie est ouverte'},{id:'h',n:'Écluse vide',t:13,wet:0,fog:0,vent:1,d:'L’écluse se vide : les barrières se ferment'}],
+  sun:[-.66,.46,.42],ombre:{r:[325,225],c:[20,8,-10]},
+  pal:[{fog:[.80,.72,.68],mist:[.92,.82,.74],dir:[1,.74,.47],di:5.0,env:.70,night:0,gnd:[.46,.38,.33],k:.55149,su:.59519,st:1.35,sk:1.02,warm:[1.15,.62,.32],exp:1.08,fd:.0014,bleu:1}]}});
+for(const c of['pilat','biarritz','bayonne','landes','toulouse'])CIRCUITS[c].pal[1]=CIRCUITS[c].pal[0];
 const CIRC=(()=>{let c=location.hash.slice(1);try{c=CIRCUITS[c]?c:JSON.parse(localStorage.getItem('mk_circ'))}catch(e){}return CIRCUITS[c]?c:'bordeaux'})(),CIR=CIRCUITS[CIRC];
 const S=CIR.s,PTS=CIR.pts,CUT=CIR.cut,CYCLE=CIR.cycle,LIM=HALF+CIR.lim;
 const BASIN={x:110*S,z0:0,z1:70*S}, TRAMZ=CIRC==='bordeaux'?-17*S:1e6;

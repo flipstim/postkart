@@ -1,7 +1,7 @@
 // Sur chaque circuit, huit courses complètes, une par pilote : tout le monde finit, personne ne reste coincé, les écarts restent serrés.
 import {ouvrir,bilan} from './page.mjs';
 const ko=[];
-for(const circuit of['bordeaux','pilat','biarritz','bayonne','landes']){const{page,erreurs,fermer}=await ouvrir({circuit});console.log(circuit);
+for(const circuit of['bordeaux','pilat','biarritz','bayonne','landes','toulouse']){const{page,erreurs,fermer}=await ouvrir({circuit});console.log(circuit);
 const r=await page.evaluate(()=>{const o=[];for(let n=0;n<PILOTS.length;n++){MK.pick(n);MK.start();endIntro();MK.auto=true;for(let i=0;i<4000&&!MK.K.every(k=>k.fin);i++)MK.tick(.033,false);
   o.push([...MK.K].sort((a,b)=>(a.fin||1e9)-(b.fin||1e9)).map(k=>({id:k.def.id,t:k.fin})))}return o});
 for(const c of r){console.log(c.map(k=>`${k.id} ${k.t.toFixed(1)}`).join('  '));
