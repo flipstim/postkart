@@ -74,7 +74,15 @@ Object.assign(CIRCUITS,{toulouse:{n:6,nom:'Toulouse',ville:'Toulouse',script:'to
   cycle:[{id:'d',n:'Écluse pleine',t:16,wet:0,fog:0,vent:0,d:'L’écluse est pleine : la voie est ouverte'},{id:'h',n:'Écluse vide',t:13,wet:0,fog:0,vent:1,d:'L’écluse se vide : les barrières se ferment'}],
   sun:[-.66,.46,.42],ombre:{r:[325,225],c:[20,8,-10]},
   pal:[{fog:[.80,.72,.68],mist:[.92,.82,.74],dir:[1,.74,.47],di:5.0,env:.70,night:0,gnd:[.46,.38,.33],k:.55149,su:.59519,st:1.35,sk:1.02,warm:[1.15,.62,.32],exp:1.08,fd:.0014,bleu:1}]}});
-for(const c of['pilat','biarritz','bayonne','landes','toulouse'])CIRCUITS[c].pal[1]=CIRCUITS[c].pal[0];
+Object.assign(CIRCUITS,{pic:{n:7,nom:'Pic du Midi',ville:'Pic du Midi',script:'pic',s:1,lim:-1,eau:0,dip:-7,dur:1,entree:15,mer:-1e4,canal:1,vol:1,rac:'En deltaplane',
+  sous:'Septième carte postale : le Pic du Midi, l’été, au-dessus des nuages.',film:'Le Pic du Midi, un matin d’été',astuce:'Au sommet, quand le vent porte, saute : l’aile se déplie toute seule',jauge:['Aile','Aile'],
+  aide:'F : l’aile, qui allonge les sauts et permet de quitter le sommet même sans vent.',vide:'Dérape pour regonfler l’aile',fin:'L’aile se replie',
+  // Col, lacets du versant sud, terrasse de l'observatoire, descente par l'ouest
+  pts:[[-60,150,12],[0,152,12],[60,146,13],[112,124,16.5],[140,86,21.5],[128,48,27],[88,32,31.5],[40,40,36],[-2,30,40.5],[-18,2,44.5],[10,-24,49.5],[56,-24,54.5],[100,-30,59.5],[128,-62,65],[108,-98,70],[62,-112,73.5],[10,-113,75],[-40,-108,74],[-92,-110,67.5],[-138,-90,59.5],[-160,-46,50.5],[-148,0,42],[-170,44,33],[-172,92,24],[-140,132,16],[-100,148,12.8]],cut:[[-42,-108],[-138,133]],
+  cycle:[{id:'d',n:'Vent portant',t:15,wet:0,fog:0,vent:1,d:'Le vent porte : on peut voler depuis le sommet'},{id:'h',n:'Vent tombé',t:11,wet:0,fog:0,vent:0,d:'Le vent tombe : le tremplin du sommet ferme'},{id:'f',n:'Nuages',t:8,wet:0,fog:.22,vent:0,d:'Les nuages montent dans les lacets'}],
+  sun:[.56,.60,.58],ombre:{r:[275,245],c:[-15,40,15]},
+  pal:[{fog:[.66,.76,.88],mist:[.90,.93,.97],dir:[1,.93,.80],di:4.7,env:.72,night:0,gnd:[.50,.60,.72],k:.55149,su:.59519,st:1.45,sk:1.12,warm:[.42,.36,.26],exp:1.08,fd:.00105,bleu:1}]}});
+for(const c of['pilat','biarritz','bayonne','landes','toulouse','pic'])CIRCUITS[c].pal[1]=CIRCUITS[c].pal[0];
 const CIRC=(()=>{let c=location.hash.slice(1);try{c=CIRCUITS[c]?c:JSON.parse(localStorage.getItem('mk_circ'))}catch(e){}return CIRCUITS[c]?c:'bordeaux'})(),CIR=CIRCUITS[CIRC];
 const S=CIR.s,PTS=CIR.pts,CUT=CIR.cut,CYCLE=CIR.cycle,LIM=HALF+CIR.lim;
 const BASIN={x:110*S,z0:0,z1:70*S}, TRAMZ=CIRC==='bordeaux'?-17*S:1e6;
