@@ -133,7 +133,7 @@ const flot=[];{const coque=(L0,c1,c2)=>{const m=new Mix('paint'),g=new THREE.Sph
 // --- Obstacles et turbos
 const RAMP={s:TRACK.near(14,60).s,o:0,w:6.5};
 {const hz=(f,o,r)=>{const p=TRACK.at(f*TRACK.len,o);HAZ.push({...p,w:2,r});return p},jar=(f,o)=>{const p=hz(f,o,1.6),y=plat(p.x,p.z);bt.add(G.lathe([[1.7,0],[1.9,.2],[1.7,.4],[1.75,1.1],[2.0,1.35],[1.9,1.5],[1.5,1.5],[1.5,1.2],[0,1.2]],20),'#efe8d8',{x:p.x,y,z:p.z,g:.12});for(let i=0;i<9;i++){const a=i*2.4,r=i?.9:0;bt.add(G.ico(.62,1),'#3f6b34',{x:p.x+Math.cos(a)*r,y:y+1.75,z:p.z+Math.sin(a)*r,m:'leaf',g:.4});bt.add(G.ico(.44,1),i%2?'#d07aa8':'#6a86d8',{x:p.x+Math.cos(a+.5)*r*1.1,y:y+2.3-r*.2,z:p.z+Math.sin(a+.5)*r*1.1,m:'wool',g:.3})}};
- jar(.485,-6);jar(.525,6);jar(.655,-6);jar(.175,5.5);
+ jar(.175,9);jar(.60,9);
  const pd=(f,o)=>{const p=TRACK.at(f*TRACK.len,o);pad(p.x,p.z,p.h,2)};pd(.115,-4);pd(.40,3);pd(.58,-4);pd(.80,4);pd(.90,-3);{const r=RAC[13];pad(r.x,r.z,Math.atan2(CUX,CUZ),2)}
  // drapeaux du passage : verts quand la plage est ouverte, rouges quand la mer la recouvre
 }

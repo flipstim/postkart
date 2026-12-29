@@ -42,7 +42,7 @@ const sandM=new THREE.MeshStandardMaterial({roughness:1});sandM.onBeforeCompile=
  .replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;')
  .replace('#include <normal_fragment_maps>','{vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec3 gg=sign(dt)*(dFdx(gH)*r1+dFdy(gH)*r2);float l2=length(gg),ad=abs(dt);if(ad>1e-10&&l2==l2){gg*=min(1.,ad*.7/max(l2,1e-12));normal=normalize(ad*normal+gg*smoothstep(110.,14.,length(vViewPosition)));}}')};
 nappe(sandM);ocean(-120);
-const PINS=[[.497,4.5],[.545,-5],[.592,3.5]];
+const PINS=[[.497,-8.5],[.592,-8.5]];
 // --- Pins maritimes : long fût écailleux, houppier en touffes d'aiguilles
 {const{nT,bM,fM,make}=pinsMaritimes();
  const pres=[],loin=[];const libre=(x,z)=>{const[,d,d2]=mk(x,z);return Math.abs(d)>LIM+3.5&&d2>12};
@@ -79,7 +79,7 @@ const flot=[];{const coque=(L0,c1,c2)=>{const m=new Mix('paint'),g=new THREE.Sph
 // --- Obstacles : blockhaus basculés sur la plage, pins au milieu du chemin forestier
 const RAMP={s:TRACK.near(118*S,-206*S).s,o:0,w:6.5};
 {const hz=(f,o,r)=>{const p=TRACK.at(f*TRACK.len,o);HAZ.push({...p,w:2,r});return p};
- for(const[f,o,ry,rx,rz]of[[.030,-6.5,.5,.16,.20],[.955,7,-.8,-.12,-.24]]){const p=hz(f,o,2.7),y=plat(p.x,p.z);bt.add(G.rb(6.2,3.4,4.8,.35,2),'#9a9484',{x:p.x,y:y+.9,z:p.z,ry,rx,rz,g:.4});bt.add(G.rb(6.6,.7,5.2,.2,2),'#8b8576',{x:p.x+Math.sin(rz)*-1.6,y:y+2.5,z:p.z,ry,rx,rz,g:.2});bt.add(G.box(2.4,.55,.4),'#1c1a18',{x:p.x+Math.sin(ry)*2.45,y:y+1.35,z:p.z+Math.cos(ry)*2.45,ry,rx,rz,g:0})}
+ for(const[f,o,ry,rx,rz]of[[.030,-15.6,.5,.16,.20],[.955,15.6,-.8,-.12,-.24]]){const p=hz(f,o,2.7),y=plat(p.x,p.z);bt.add(G.rb(6.2,3.4,4.8,.35,2),'#9a9484',{x:p.x,y:y+.9,z:p.z,ry,rx,rz,g:.4});bt.add(G.rb(6.6,.7,5.2,.2,2),'#8b8576',{x:p.x+Math.sin(rz)*-1.6,y:y+2.5,z:p.z,ry,rx,rz,g:.2});bt.add(G.box(2.4,.55,.4),'#1c1a18',{x:p.x+Math.sin(ry)*2.45,y:y+1.35,z:p.z+Math.cos(ry)*2.45,ry,rx,rz,g:0})}
  for(const[f,o]of PINS){const p=hz(f,o,1.5),y=plat(p.x,p.z);for(let j=0;j<2;j++)for(let i=0;i<9;i++){const a=(i+j*.5)/9*TAU;bt.add(G.tor(.40,.17),i%2?'#c22f3a':'#f3ecdd',{x:p.x+Math.cos(a)*1.12,y:y+.45+j*.62,z:p.z+Math.sin(a)*1.12,ry:-a+PI/2,g:0,m:'rubber'})}}
  const pd=(f,o)=>{const p=TRACK.at(f*TRACK.len,o);pad(p.x,p.z,p.h,2)};pd(.012,4);pd(.335,-4);pd(.565,-3);pd(.655,3);pd(.80,-3);{const r=RAC[9];pad(r.x,r.z,Math.atan2(CUX,CUZ),2)}
  // drapeaux à l'entrée du raccourci

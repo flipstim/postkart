@@ -102,7 +102,7 @@ for(const[m,M]of[[pq,bas],[fer,solid],[amp,solid]])pose3(m.mesh(M),0,0,0);
 const RAMP={s:TRACK.near(-184*S,-14*S).s,o:0,w:5.6},bt=new Mix('stave');
 {const hz=(f,o)=>{const p=TRACK.at(f*TRACK.len,o);HAZ.push({...p,w:2,r:1.5});const y=plat(p.x,p.z);for(const[dx,dz,yy]of[[-.8,0,0],[.8,.2,0],[0,.1,1.66]])bt.add(barrelG.clone(),'#ffffff',{x:p.x+dx,y:y+.75+yy,z:p.z+dz,s:.62,g:0})};void hz;
  const bot=(f,o)=>{const p=TRACK.at(f*TRACK.len,o),y=plat(p.x,p.z);HAZ.push({...p,w:2,r:1.7});for(const[x,z,h]of[[-.75,-.4,0],[.75,-.4,0],[0,.6,0],[0,0,1]]){bt.add(G.cyl(.72,.72,1.15,14),'#c9a45a',{x:p.x+x,y:y+.6+h*1.17,z:p.z+z,g:.1,m:'cloth'});for(const k of[-.3,.3])bt.add(G.cyl(.74,.74,.08,14),'#7a5a2c',{x:p.x+x,y:y+.6+h*1.17+k,z:p.z+z,g:0,m:'cloth'})}bt.add(G.box(1.2,.8,.06),'#c21b30',{x:p.x,y:y+2.9,z:p.z,ry:p.h,g:0,m:'cloth'})};
- bot(.30,-5);bot(.355,4.5);bot(.63,-4.5);bot(.90,5);
+ bot(.33,-7.8);bot(.63,7.8);
  const pd=(f,o)=>{const p=TRACK.at(f*TRACK.len,o);pad(p.x,p.z,p.h,2)};pd(.07,-3);pd(.27,3);pd(.45,-3);pd(.56,3);pd(.82,-3);{const r=RAC[16];pad(r.x,r.z,Math.atan2(CUX,CUZ),2)}
  {const g=new THREE.PlaneGeometry(7,2.6),m=board(chevT,{emissive:0xffffff,emissiveMap:chevT,emissiveIntensity:.55}),t2=chevT.clone();t2.needsUpdate=true;t2.wrapS=THREE.RepeatWrapping;t2.repeat.x=-1;const m2=board(t2,{emissive:0xffffff,emissiveMap:t2,emissiveIntensity:.55});for(let s=0;s<TRACK.len;s+=15){const p=TRACK.at(s);if(Math.abs(p.k)<.017)continue;const o=p.k>0?-1:1,q=TRACK.at(s+6,o*(LIM+1.0));if(passage(q.x,q.z)||TRACK.P[TRACK.near(q.x,q.z).i].pt)continue;const e=new THREE.Mesh(g,p.k>0?m:m2);e.position.set(q.x,plat(q.x,q.z)+4.1,q.z);e.rotation.y=q.h+PI;scene.add(e)}}}
 tremplin(RAMP);pose3(bt.mesh(solid),0,0,0);
