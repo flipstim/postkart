@@ -119,8 +119,8 @@ const RAMP={s:TRACK.near(66*S,56*S).s-6,o:0,w:6.5};
 {const m=[new Mix('stone'),new Mix('stone')],leaves=[];
  const hz=(f,o,w)=>{const p=TRACK.at(f*TRACK.len,o);HAZ.push({...p,w,r:1.9});const X=p.x,Z=p.z;if(!w){m[0].add(G.frus(2.9,2.1,2.9,1.18),'#a5713f',{x:X,y:1.05,z:Z,m:'wood'});for(const q of[-1,1])for(const r of[-1,1])m[0].add(G.box(.3,2.3,.3),'#8d9296',{x:X+q*1.5,y:1.1,z:Z+r*1.5});m[0].add(G.cyl(.14,.18,1.8,7),'#5b3a20',{x:X,y:2.7,z:Z});for(let i=0;i<26;i++){const a=i*2.4,y=rnd(),r=1.5*Math.sqrt(1-(y*2-1)**2);m[0].add(G.ico(.42+rnd()*.2,0),i%3?'#4c6a28':'#6a8838',{x:X+Math.cos(a)*r,y:3+y*2.4,z:Z+Math.sin(a)*r,ry:a,rx:a*2,m:'leaf',g:.5})}for(let i=0;i<9;i++)m[0].add(G.sph(.27,8),'#f08a24',{x:X+Math.sin(i*2.4)*1.65,y:3.5+Math.cos(i*3)*.95,z:Z+Math.cos(i*2.4)*1.65,m:'skin'})}
   else{const h=p.h+PI,sx=Math.sin(h),cz=Math.cos(h);m[1].add(G.sph(2.1,26),'#cdb98c',{x:X,y:1.6,z:Z,sy:1.2});m[1].add(G.cone(.5,1.5,9),'#cdb98c',{x:X+sx*2.1,y:1.8,z:Z+cz*2.1,ry:h,rx:.35});for(const q of[-1,1])m[1].add(G.sph(.42,12),'#ff9b4a',{x:X+sx*1.75+cz*q*.8,y:2.5,z:Z+cz*1.75-sx*q*.8,g:0,m:'glow'});m[1].add(G.sph(.6,12),'#2c2417',{x:X+sx*1.75,y:.8,z:Z+cz*1.75,g:0});for(let i=0;i<11;i++){const a=(i-5)*.42;m[1].add(G.sph(.5,10),'#bda878',{x:X+cz*Math.sin(a)*1.9+sx*.7,y:2+Math.cos(a)*2,z:Z-sx*Math.sin(a)*1.9+cz*.7})}}};
- hz(.045,-5,0);hz(.235,5,0);hz(.27,-4,0);hz(.47,6,0);hz(.72,-5,0);hz(.86,4,0);hz(.93,-4,0);
- hz(.06,5,1);hz(.2,-6,1);hz(.44,-4,1);hz(.75,5,1);hz(.9,0,1);
+ // deux par monde, sur les bords : le tram suffit à surprendre
+ hz(.47,7.5,0);hz(.80,-7.5,0);hz(.2,-7.5,1);hz(.75,7.5,1);
  m.forEach((q,i)=>{const e=q.mesh(solid);e.castShadow=!i;e.receiveShadow=true;only[i].add(e)});
 const pd=(f,o,w)=>{const p=TRACK.at(f*TRACK.len,o);pad(p.x,p.z,p.h,w)};
  pd(.3,4,0);pd(.665,-3,2);pd(.02,0,1);pd(.17,4,1);pd(.835,-4,1);pad(20,cutA.z,-PI/2,1);
