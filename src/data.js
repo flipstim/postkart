@@ -1,27 +1,74 @@
 // Réglages du jeu : tout ce qui s'équilibre sans toucher au code.
-const LAPS=3, S=1.7, HALF=12.2;
+const LAPS=3, HALF=12.2;
+// max : vitesse de pointe, acc : accélération, turn : maniabilité, fr : freinage, mass : poids (élan, montée en régime), cd : recharge du pouvoir
 const PILOTS=[
  {id:'maite',name:'Maïté',full:"Maïté l'Échassière",txt:'Bergère landaise perchée sur ses échasses. Vive en virage, facile à bousculer.',
-  pow:'Grandes enjambées',ptxt:'passe par-dessus les karts et les obstacles.',max:45,acc:21,turn:1.95,mass:.8,cd:15,col:'#3f8f5b',st:[62,70,95,35]},
+  pow:'Grandes enjambées',ptxt:'passe par-dessus les karts et les obstacles.',max:45,acc:21,turn:1.95,fr:52,mass:.8,cd:15,col:'#3f8f5b',st:[62,70,95,35]},
  {id:'pack',name:'Gros Pack',full:'Gros Pack',txt:'Pilier de rugby. Lent à lancer, puis rien ne l’arrête.',
-  pow:'Charge',ptxt:'fonce et renverse tout ce qu’il touche.',max:47.5,acc:15.5,turn:1.62,mass:1.7,cd:18,col:'#c22f3a',st:[82,42,50,95]},
- {id:'canele',name:'Canelé',full:'Canelé',txt:'Petit gâteau nerveux dans son moule en cuivre. Démarre au quart de tour.',
-  pow:'Caramel collant',ptxt:'laisse une flaque qui englue les poursuivants.',max:44.6,acc:26,turn:1.85,mass:.7,cd:12,col:'#c9702e',st:[56,96,84,28]},
+  pow:'Charge',ptxt:'fonce et renverse tout ce qu’il touche.',max:47.5,acc:15.5,turn:1.62,fr:35,mass:1.7,cd:18,col:'#c22f3a',st:[82,42,50,95]},
  {id:'bixente',name:'Bixente',full:'Bixente',txt:'Champion de pelote, txapela brodée sur la tête. Solide partout, mauvais perdant.',
-  pow:'But à la chistera',ptxt:'la pelote ricoche d’un bord à l’autre et touche deux karts.',max:46.6,acc:19,turn:1.78,mass:1.15,cd:15,col:'#1d5a9c',st:[72,62,70,58]},
+  pow:'But à la chistera',ptxt:'la pelote ricoche d’un bord à l’autre et touche deux karts.',max:46.6,acc:19,turn:1.78,fr:46,mass:1.15,cd:15,col:'#1d5a9c',st:[72,62,70,58]},
  {id:'merlot',name:'Merlot',full:'Merlot, maître de chai',txt:'Bourru, moustachu, perché sur son foudre de chêne. Très lourd, redoutable en ligne droite.',
-  pow:'Trois barriques',ptxt:'elles roulent derrière lui et renversent les poursuivants.',max:49.2,acc:15.5,turn:1.6,mass:1.9,cd:17,col:'#6d2136',st:[94,34,40,98]},
+  pow:'Trois barriques',ptxt:'elles roulent derrière lui et renversent les poursuivants.',max:49.2,acc:15.5,turn:1.6,fr:31,mass:1.9,cd:17,col:'#6d2136',st:[94,34,40,98]},
  {id:'fanfare',name:'Fanfare',full:'Fanfare, soubassophone',txt:'Elle mène la banda des fêtes de Bayonne. Équilibrée, impossible à ignorer.',
-  pow:'Coup de cuivre',ptxt:'une note énorme repousse tous les karts autour d’elle.',max:45.9,acc:20,turn:1.84,mass:1,cd:14,col:'#d9a441',st:[67,66,78,48]},
+  pow:'Coup de cuivre',ptxt:'une note énorme repousse tous les karts autour d’elle.',max:45.9,acc:20,turn:1.84,fr:44,mass:1,cd:14,col:'#d9a441',st:[67,66,78,48]},
  {id:'festayre',name:'Festayre',full:'Festayre',txt:'Tout en blanc, foulard rouge au cou, enceintes à fond. Vif, jamais fatigué.',
-  pow:'Lâcher de vachette',ptxt:'une vache landaise fonce sur la piste et bouscule tout devant lui.',max:45.4,acc:22.5,turn:1.9,mass:.9,cd:18,col:'#e9e2d2',st:[64,80,88,42]}];
-const HY={maite:4.75,pack:3.85,canele:3.1,bixente:4.0,merlot:4.1,fanfare:4.15,festayre:3.95},MY={maite:3.1,pack:2.6,canele:2.1,bixente:2.6,merlot:2.6,fanfare:2.9,festayre:2.8};
+  pow:'Lâcher de vachette',ptxt:'une vache landaise fonce sur la piste et bouscule tout devant lui.',max:45.4,acc:22.5,turn:1.9,fr:48,mass:.9,cd:18,col:'#e9e2d2',st:[64,80,88,42]},
+ {id:'oihana',name:'Oihana',full:'Oihana, surfeuse',txt:'Reine de la Côte des Basques, cheveux salés et pieds nus. Glisse mieux que les autres, manque de poids.',
+  pow:'La série',ptxt:'une vague la porte et rejette sur les côtés les karts devant elle.',max:45.7,acc:21.5,turn:1.93,fr:41,mass:.85,cd:16,col:'#1f8a93',st:[65,74,92,38]},
+ {id:'maylis',name:'Maylis',full:'Maylis, parapentiste',txt:'Elle saute de la dune du Pilat comme d’autres prennent le bus. Vive et très légère : un choc l’envoie loin.',
+  pow:'Thermique',ptxt:'elle plane au-dessus des karts et des obstacles, puis se pose avec un turbo.',max:45.2,acc:22.8,turn:1.97,fr:54,mass:.72,cd:17,col:'#e8682c',st:[60,84,97,28]}];
+const HY={maite:4.75,pack:3.85,bixente:4.0,merlot:4.1,fanfare:4.15,festayre:3.95,oihana:4.0,maylis:4.0},MY={maite:3.1,pack:2.6,bixente:2.6,merlot:2.6,fanfare:2.9,festayre:2.8,oihana:2.8,maylis:2.8};
 const LEVELS=[{n:'Balade',k:.89},{n:'Course',k:.965},{n:'Furie',k:1.02}];
-const CYCLE=[{id:'m',n:'Miroir',t:22,wet:1,fog:0},{id:'f',n:'Brume',t:9,wet:.8,fog:1},{id:'d',n:'Dalle sèche',t:9,wet:0,fog:0}];
-// Tracé (avant échelle) : le long de la Garonne, puis tour de la fontaine sur la place.
-const PTS=[[12,56],[42,50],[72,57],[97,45],[96,22],[74,13],[50,14],[36,-4],[34,-28],[38,-56],[30,-88],[0,-103],[-30,-88],[-38,-56],[-34,-28],[-36,-4],[-50,14],[-74,13],[-96,22],[-97,45],[-72,55],[-30,56]];
-const CUT=[[36,-58],[-36,-58]];
-const BASIN={x:110*S,z0:0,z1:70*S}, TRAMZ=-17*S;
+// --- Circuits. pts : [x, z, hauteur, dévers], avant échelle s ; cut : entrée et sortie du raccourci ; lim : largeur roulable au-delà de la piste
+const CIRCUITS={
+ bordeaux:{n:1,nom:'Miroir d’eau',ville:'Bordeaux',script:'bordeaux',s:1.7,lim:0,eau:1,
+  sous:'Une carte postale par circuit. Premier arrêt : le miroir d’eau de Bordeaux, et son reflet.',film:'Bordeaux, place de la Bourse, au lever du soleil',astuce:'Dans le reflet, un raccourci passe devant la fontaine',jauge:['Reflet','Surface'],
+  aide:'F : reflet.',
+  // Tracé : le long de la Garonne, puis tour de la fontaine sur la place
+  pts:[[12,56],[42,50],[72,57],[97,45],[96,22],[74,13],[50,14],[36,-4],[34,-28],[38,-56],[30,-88],[0,-103],[-30,-88],[-38,-56],[-34,-28],[-36,-4],[-50,14],[-74,13],[-96,22],[-97,45],[-72,55],[-30,56]],cut:[[36,-58],[-36,-58]],
+  cycle:[{id:'m',n:'Miroir',t:22,wet:1,fog:0,vent:0,d:'Le miroir est plein : le reflet est ouvert'},{id:'f',n:'Brume',t:9,wet:.8,fog:1,vent:0,d:'La brume monte'},{id:'d',n:'Dalle sèche',t:9,wet:0,fog:0,vent:0,d:'Dalle sèche : ça accroche'}],
+  sun:[.60,.47,.65],ombre:{r:[275,215],c:[0,0,-40]},
+  pal:[{fog:[.62,.70,.80],mist:[.93,.90,.86],dir:[1,.80,.55],di:4.6,env:.62,night:0,gnd:[.36,.31,.24],k:.55149,su:.59519,st:1.55,sk:1.0,warm:[1.35,.66,.24],exp:1.12,riv:[.20,.145,.08]},
+   {fog:[.34,.33,.46],mist:[.40,.42,.55],dir:[1,.42,.22],di:.75,env:.40,night:1,gnd:[.10,.09,.12],k:1.48814,su:.64045,st:1,sk:.42,warm:[1.0,.38,.12],exp:1.18,riv:[.10,.08,.07]}]},
+ pilat:{n:2,nom:'Dune du Pilat',ville:'La Teste-de-Buch',script:'dune',s:.82,lim:6,eau:0,
+  sous:'Deuxième carte postale : la dune du Pilat, entre l’océan et la forêt des Landes.',film:'Entre l’océan et la forêt des Landes, un jour de grand vent',astuce:'Surfe sur le sable pour couper tout droit vers la crête',jauge:['Surf','Surf'],
+  aide:'F : surf de sable, pour couper hors piste sans ralentir.',
+  // Plage, montée en lacets, crête, plongeon dans la forêt, remontée, grande descente vers l'océan
+  pts:[[-40,-205,1.3,.055],[60,-207,1.25,.055],[150,-205,1.4,.05],[225,-190,2.7,.02],[268,-145,7],[262,-92,13],[215,-62,19],[150,-72,25],[92,-82,31],[48,-58,36],[42,-12,42],[80,22,48],[130,42,53],[172,72,50],[196,112,33],[186,152,19],[140,176,15],[80,166,14],[25,180,14.5],[-35,172,14],[-92,184,16],[-150,168,22],[-190,124,33],[-205,76,45],[-196,30,53],[-205,-20,46],[-228,-75,30],[-246,-130,13],[-228,-182,3.6,.02],[-170,-203,1.6,.045],[-105,-205,1.3,.055]],cut:[[158,-70],[116,38]],
+  cycle:[{id:'d',n:'Calme',t:15,wet:0,fog:0,vent:0,d:'Le vent tombe'},{id:'f',n:'Vent de sable',t:11,wet:0,fog:.20,vent:1,d:'Le vent se lève : il te pousse et déplace les bosses'}],
+  sun:[-.52,.56,.60],ombre:{r:[300,250],c:[10,20,-25]},
+  pal:[{fog:[.56,.68,.82],mist:[.86,.74,.56],dir:[1,.90,.74],di:4.4,env:.74,night:0,gnd:[.44,.47,.50],k:.55149,su:.59519,st:1.35,sk:1.05,warm:[.55,.42,.26],exp:1.10,fd:.00062,bleu:1}]},
+ biarritz:{n:3,nom:'Biarritz',ville:'Biarritz',script:'biarritz',s:1,lim:1.5,dur:1,entree:48,eau:0,dip:3.6,mer:-104,rac:'Par la plage',
+  sous:'Troisième carte postale : Biarritz, sa Grande Plage et le Rocher de la Vierge.',film:'La Grande Plage, un soir de grande marée',astuce:'À marée basse, coupe par la plage, devant le casino',jauge:['Surf','Surf'],
+  aide:'F : surf, pour traverser la plage quand la mer est haute.',
+  // Promenade, tour du casino, plateau de l'Atalaye, passerelle, Rocher de la Vierge, montée en ville, phare, descente vers la plage
+  pts:[[104,-82,5.8],[76,-79,5.6],[40,-78,5.6],[10,-66,6],[-2,-34,7.4],[-22,-6,8.6],[-56,2,9.4],[-88,-12,9],[-102,-44,7.4],[-116,-80,6.4],[-150,-108,10],[-190,-128,15],[-224,-162,16.6],[-246,-204,17],[-264,-252,17.4],[-276,-292,17.6],[-306,-308,17.6],[-337,-293,17.6],[-345,-258,17.4],[-330,-210,17],[-306,-158,16.4],[-284,-112,18],[-262,-66,23],[-236,-18,29.5],[-190,26,35],[-126,48,37.5],[-60,60,38],[14,60,36.5],[84,52,37],[150,46,41],[206,28,45.5],[236,-12,46],[234,-60,39],[212,-98,27.5],[172,-108,14.5],[136,-93,7.4]],cut:[[54,-79],[-119,-84]],
+  ponts:[[-229,-170,-263,-246],[-341,-236,-303,-150]],
+  cycle:[{id:'b',n:'Marée basse',t:17,wet:0,fog:0,vent:0,d:'La mer se retire : la plage est ouverte'},{id:'h',n:'Marée haute',t:15,wet:0,fog:0,vent:1,d:'La mer monte : il faut surfer pour traverser la plage'}],
+  sun:[-.62,.50,-.60],ombre:{r:[355,245],c:[-45,15,-95]},
+  pal:[{fog:[.70,.72,.76],mist:[.86,.80,.74],dir:[1,.78,.50],di:4.9,env:.70,night:0,gnd:[.40,.42,.44],k:.55149,su:.59519,st:1.35,sk:1.05,warm:[1.05,.60,.28],exp:1.08,fd:.00058,bleu:1}]}};
+Object.assign(CIRCUITS,{bayonne:{n:4,nom:'Bayonne',ville:'Bayonne',script:'bayonne',s:1.25,lim:-1.7,eau:0,dip:.2,dur:1,nuit:1,entree:48,mer:-190,riv:27,rac:'Par la ruelle',
+  sous:'Quatrième carte postale : les Fêtes de Bayonne, en blanc et rouge, à la tombée de la nuit.',film:'Les Fêtes, à la tombée de la nuit',astuce:'Quand on lâche les vaches, la ruelle s’ouvre : attention, elles arrivent en face',jauge:['Banda','Banda'],
+  aide:'F : la banda, qui ouvre les portes de la ruelle et écarte les vaches.',vide:'Dérape pour rameuter la banda',fin:'La banda reprend son souffle',
+  // Place de la Liberté, pont Mayou, Petit Bayonne, pont Pannecau, tour de la cathédrale, remparts
+  pts:[[-100,-118,5.2],[-60,-118,5.3],[-24,-116,7.4],[18,-113,7.6],[60,-109,5.6],[108,-107,5.2],[152,-98,5.4],[186,-70,6],[197,-26,6.8],[184,16,7],[148,34,6.4],[106,38,6],[64,46,6.2],[24,48,8],[-20,50,8.2],[-56,47,7],[-92,61,10],[-130,73,14],[-168,62,17],[-188,28,18],[-184,-14,17.4],[-202,-54,14],[-196,-94,8.6],[-162,-116,5.8],[-132,-119,5.2]],cut:[[114,-106],[111,37.5]],
+  ponts:[[-35,-145,33,-141.5],[34,60,-34,62]],
+  cycle:[{id:'d',n:'La fête',t:16,wet:0,fog:0,vent:0,d:'Les portes de la ruelle se ferment'},{id:'h',n:'Vaches lâchées',t:16,wet:0,fog:0,vent:1,d:'Les vaches sont lâchées ! La ruelle est ouverte'}],
+  sun:[.26,.93,-.24],ombre:{r:[300,215],c:[-5,8,-40]},
+  pal:[{ciel:1,fog:[.105,.115,.20],mist:[.30,.26,.30],dir:[1,.66,.38],di:1.35,env:.62,night:1,gnd:[.05,.045,.06],k:1.48814,su:.64045,st:1,sk:.21,warm:[.30,.11,.06],exp:1.24,fd:.00135}]}});
+Object.assign(CIRCUITS,{landes:{n:5,nom:'Landes',ville:'Forêt des Landes',script:'landes',s:1.25,lim:2.6,eau:0,dip:0,entree:44,mer:-1e4,lac:[6,-78,104,33],rac:'Par la voie ferrée',echasses:1,
+  sous:'Cinquième carte postale : la forêt des Landes au petit matin, et le train de Marquèze.',film:'La forêt au lever du jour, entre pins et bruyère',astuce:'La voie ferrée coupe tout droit : écoute la cloche avant de t’y engager',jauge:['Échasses','Échasses'],
+  aide:'F : échasses, pour enjamber les fougères et les obstacles.',vide:'Dérape pour recharger les échasses',fin:'Tu redescends des échasses',
+  // Bord de l'étang, dune boisée, passage à niveau, tour de l'airial, second passage, pare-feu
+  pts:[[88,-126,6],[50,-125,6.2],[12,-131,7],[-26,-141,8.4],[-68,-139,11],[-108,-122,16],[-150,-111,19],[-188,-90,15],[-200,-58,10],[-176,-34,7],[-142,-17,6],[-110,0,6],[-82,22,6.4],[-68,54,7],[-62,88,8],[-34,110,9.4],[2,108,10],[28,84,8.4],[54,58,7],[82,26,6.2],[112,-1,6],[146,-24,6.6],[184,-38,9],[206,-68,11],[194,-102,9],[160,-121,7],[126,-126,6]],cut:[[-110,0],[112,-1]],
+  cycle:[{id:'d',n:'Voie libre',t:15,wet:0,fog:0,vent:0,d:'Le train est passé : la voie est libre'},{id:'h',n:'Train',t:13,wet:0,fog:0,vent:1,d:'La cloche sonne : le train arrive !'},{id:'f',n:'Brume',t:11,wet:0,fog:.24,vent:0,d:'La brume se lève, la voie est libre'}],
+  sun:[.62,.44,-.42],ombre:{r:[295,215],c:[0,8,-20]},
+  pal:[{fog:[.80,.76,.66],mist:[.92,.86,.74],dir:[1,.76,.46],di:5.4,env:.60,night:0,gnd:[.42,.40,.34],k:.55149,su:.59519,st:1.35,sk:1.0,warm:[1.15,.72,.34],exp:1.06,fd:.0036,bleu:1}]}});
+for(const c of['pilat','biarritz','bayonne','landes'])CIRCUITS[c].pal[1]=CIRCUITS[c].pal[0];
+const CIRC=(()=>{let c=location.hash.slice(1);try{c=CIRCUITS[c]?c:JSON.parse(localStorage.getItem('mk_circ'))}catch(e){}return CIRCUITS[c]?c:'bordeaux'})(),CIR=CIRCUITS[CIRC];
+const S=CIR.s,PTS=CIR.pts,CUT=CIR.cut,CYCLE=CIR.cycle,LIM=HALF+CIR.lim;
+const BASIN={x:110*S,z0:0,z1:70*S}, TRAMZ=CIRC==='bordeaux'?-17*S:1e6;
 const ICON={
  piment:'<svg viewBox="0 0 34 34"><path d="M22 9c4 7-2 18-16 19 6-4 6-10 9-16 2-4 5-5 7-3z" fill="#e8372c"/><path d="M20 10q1-6 6-6" stroke="#5fae4a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
  bouchon:'<svg viewBox="0 0 34 34"><path d="M11 16h12l2 13H9z" fill="#d9a566"/><path d="M8 11q9-10 18 0l-3 6H11z" fill="#f0c98d"/></svg>',
