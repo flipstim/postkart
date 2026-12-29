@@ -1,0 +1,15 @@
+// Accélérateur et frein : clavier et pédales tactiles, et des réponses propres à chaque pilote.
+import {ouvrir,bilan} from './page.mjs';
+const ko=[],ok=(c,m)=>{if(!c)ko.push(m)};
+{const{page,erreurs,fermer}=await ouvrir();const r=await page.evaluate(()=>{const T=(c,v)=>window.dispatchEvent(new KeyboardEvent(v?'keydown':'keyup',{code:c})),o={};
+  // piste dégagée : on mesure le kart seul, en ligne droite
+  PILOTS.forEach((p,n)=>{MK.pick(n);MK.start();endIntro();MK.auto=false;cdn=0;raceT=1;const k=MK.me;BOX.length=0;HAZ.length=0;PADS.length=0;const pas=()=>{K.forEach((q,i)=>{if(q!==k){q.x=900+i*30;q.z=900}});const a=TRACK.at(20);k.x=a.x;k.z=a.z;k.h=a.h;k.y=k.vy=k.l=0;k.bo=0;const v=k.v||0;k.vx=Math.sin(a.h)*v;k.vz=Math.cos(a.h)*v;drive(k,input(),1/60)};
+   const e={};let t=0;T('ArrowUp',1);while((k.v||0)<30&&t<9){pas();t+=1/60}e.acc=t;for(let i=0;i<900;i++)pas();e.max=k.v;T('ArrowUp',0);for(let i=0;i<60;i++)pas();e.roue=k.v/e.max;
+   T('ArrowUp',1);for(let i=0;i<900;i++)pas();T('ArrowUp',0);T('ArrowDown',1);t=0;while(k.v>1&&t<9){pas();t+=1/60}e.frein=t;for(let i=0;i<60;i++)pas();e.recul=k.v;T('ArrowDown',0);o[p.id]=e});return o});
+ for(const[i,e]of Object.entries(r)){console.log(i.padEnd(9),`0 à 30 : ${e.acc.toFixed(2)} s  pointe : ${e.max.toFixed(1)}  arrêt : ${e.frein.toFixed(2)} s  élan : ${(e.roue*100).toFixed(0)} %`);ok(e.recul<-2,`${i} : ne recule pas`);ok(e.frein<2.2,`${i} : frein trop mou`);ok(e.roue<.8&&e.roue>.3,`${i} : élan anormal`)}
+ ok(r.maite.frein<r.bixente.frein&&r.bixente.frein<r.merlot.frein,'freinage : Maïté doit être la plus vive, Merlot le plus long');ok(r.festayre.acc<r.merlot.acc,'accélération : le Festayre doit partir plus vite que Merlot');ok(r.merlot.max>r.maite.max,'pointe : Merlot doit aller plus vite');ok(r.merlot.roue>r.maite.roue,'élan : Merlot doit rouler plus longtemps');ko.push(...erreurs);await fermer()}
+// téléphone : maintenir, glisser vers Déraper, freiner, et ne pas couper les gaz en touchant Reflet
+{const{page,erreurs,fermer}=await ouvrir({w:390,h:844,tactile:true});const r=await page.evaluate(()=>{MK.start();endIntro();MK.auto=false;cdn=.001;MK.tick(.0167);const E=(id,ty,p,to=id)=>{const b=document.getElementById(to).getBoundingClientRect(),e=document.getElementById(id);e.setPointerCapture=()=>{};e.dispatchEvent(new PointerEvent(ty,{pointerId:p,clientX:b.left+b.width/2,clientY:b.top+b.height/2,bubbles:true,cancelable:true}))},o={};
+  o.repos=input().th;E('bG','pointerdown',7);o.gaz=input().th;E('bG','pointermove',7,'bD');{const i=input();o.derape=[i.th,i.dr]}E('bG','pointermove',7,'bB');o.frein=input().th;E('bG','pointermove',7,'bG');E('bG','pointerup',7);o.leve=input().th;E('bF','pointerdown',8);o.reflet=input().th;for(let i=0;i<60;i++)MK.tick(.0167,false);o.apres=input().th;touch.auto=1;o.auto=input().th;return o});
+ ok(r.repos===0&&r.gaz===1&&r.frein===-1&&r.leve===0,'pédales tactiles : '+JSON.stringify(r));ok(r.derape[0]===1&&r.derape[1],'glisser vers Déraper doit garder les gaz');ok(r.reflet===1&&r.apres===0,'toucher Reflet ne doit pas couper les gaz tout de suite');ok(r.auto===1,'gaz automatiques');ko.push(...erreurs);await fermer()}
+bilan('vitesse',ko);

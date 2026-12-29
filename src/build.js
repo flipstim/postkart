@@ -2,7 +2,7 @@
 const V3=THREE.Vector3, L=(a,b,t)=>a+(b-a)*t, cl=(x,a,b)=>Math.max(a,Math.min(b,x)), PI=Math.PI, TAU=PI*2;
 const col=h=>new THREE.Color(h);
 // Matières des objets : rugosité, métal, motif (1 bois, 2 tissu, 3 pierre, 4 caramel, 5 gomme, 6 lumineux, 7 douelles)
-const PM={paint:[.24,0,0],soft:[.62,0,0],cloth:[.95,0,2],skin:[.5,0,0],wood:[.6,0,1],steel:[.3,1,0],copper:[.22,1,0],brass:[.28,1,0],stone:[.88,0,3],cake:[.33,0,4],rubber:[.86,0,5],glow:[.10,0,6],stave:[.68,0,7],leaf:[.8,0,0],glass:[.05,0,0],lid:[.98,0,0],skin2:[.44,0,8],wool:[1,0,9],hair:[.42,0,10],felt:[.95,0,11],leather:[.45,0,12],glaze:[.09,0,13],knit:[.9,0,14],teeth:[.16,0,0],wet:[.14,0,0],woodv:[.6,0,15],chrome:[.12,1,0],iron:[.5,.85,0],tyre:[.9,0,5]};
+const PM={paint:[.24,0,0],soft:[.62,0,0],cloth:[.95,0,2],skin:[.5,0,0],wood:[.6,0,1],steel:[.3,1,0],copper:[.22,1,0],brass:[.28,1,0],stone:[.88,0,3],cake:[.33,0,4],rubber:[.86,0,5],glow:[.10,0,6],stave:[.68,0,7],leaf:[.8,0,0],glass:[.05,0,0],lid:[.98,0,0],skin2:[.44,0,8],wool:[1,0,9],hair:[.42,0,10],felt:[.95,0,11],leather:[.45,0,12],glaze:[.09,0,13],knit:[.9,0,14],teeth:[.16,0,0],wet:[.14,0,0],woodv:[.6,0,15],chrome:[.12,1,0],iron:[.5,.85,0],tyre:[.9,0,5],hoops:[.92,0,16],denim:[.9,0,17],ongle:[.35,0,8],lycra:[.5,0,18]};
 const AUTO={'#c9ced0':'steel','#6b747a':'steel','#8d9296':'steel','#ffbe3d':'brass','#262b30':'rubber','#b47a42':'wood','#8a5a30':'wood','#d8a05c':'wood','#5b3a20':'wood','#fffaf0':'cloth','#fff4df':'cloth','#1c1a1a':'glass','#fffdf5':'paint','#fff3c4':'glow','#d9773a':'copper','#f0a066':'copper','#f2b98f':'skin','#e6a67d':'skin','#e59a75':'skin','#d88a63':'skin','#ee8f7c':'skin','#a43f3a':'skin','#d9bf8e':'stone','#c3a671':'stone','#a98d59':'brass','#7a3b22':'soft','#f27a70':'skin'};
 let _seed=7;const rnd=()=>(_seed=(_seed*16807)%2147483647)/2147483647;
 let SEG=1;const sg=(n,m=5)=>Math.max(m,Math.round(n*SEG));
@@ -33,4 +33,6 @@ const TRACK=(()=>{const cv=new THREE.CatmullRomCurve3(PTS.map(p=>new V3(p[0]*S,0
  const near=(x,z)=>{let m=1e9,j=0;for(let i=0;i<N;i++){const p=P[i],d=(p.x-x)**2+(p.z-z)**2;if(d<m){m=d;j=i}}const p=P[j],ex=x-p.x,ez=z-p.z;return{i:j,s:j/N*len+ex*p.tx+ez*p.tz,d:ex*p.rx+ez*p.rz,p}};
  return{N,len,P,at,near}})();
 const cutA={x:CUT[0][0]*S,z:CUT[0][1]*S},cutB={x:CUT[1][0]*S,z:CUT[1][1]*S};cutA.s=TRACK.near(cutA.x,cutA.z).s;cutB.s=TRACK.near(cutB.x,cutB.z).s;
-const inBasin=(x,z)=>Math.abs(x)<BASIN.x&&z>BASIN.z0&&z<BASIN.z1;
+// Raccourci : du point A au point B, en ligne droite
+const CTL=Math.hypot(cutB.x-cutA.x,cutB.z-cutA.z),CUX=(cutB.x-cutA.x)/CTL,CUZ=(cutB.z-cutA.z)/CTL;
+const inBasin=(x,z)=>CIRC==='bordeaux'&&Math.abs(x)<BASIN.x&&z>BASIN.z0&&z<BASIN.z1;
