@@ -75,7 +75,7 @@ function ressentir(k,dt){const f=fwd(k),i=1/dt,e=1-Math.exp(-13*dt),dx=(k.vx-k.p
  if(k.ton>0)k.ton=Math.max(0,k.ton-dt/.62);chuteStep(k,dt)}
 // Projections : le débit suit la vitesse, la glisse latérale et l'état du sol
 function projections(k,dt,w,f,rx,rz,vr,sp){const p=pres(k);if(p<=.05)return;const sl=Math.abs(vr);const T=QR;k.slip+=(sl-k.slip)*Math.min(1,dt*10);if(k.y<.05&&sp>5){
-  k.eA+=dt*p*(k===me?1:.45)*(CIR.lim&&w<.3&&(!CIR.dur||k.strip||k.surf)?1.5+k.mou*1.2+k.surf*2:1)*(sp*.55+sl*7+(k.ax>12&&sp<22?40:0)+(k===me&&k.pd<-.3?-k.pd*sp*1.6:0));let n=0;while(k.eA>1&&n++<7){k.eA--;const q=RD()<.5?1:-1,a=sl>3?-Math.sign(vr)*-1:q,wx=k.x-f.x*.8*T+rx*q*.8*T,wz=k.z-f.z*.8*T+rz*q*.8*T,j=.35+sp*.012+sl*.05;
+  k.eA+=(CIR.vol&&k.strip?0:1)*dt*p*(k===me?1:.45)*(CIR.lim&&w<.3&&(!CIR.dur||k.strip||k.surf)?1.5+k.mou*1.2+k.surf*2:1)*(sp*.55+sl*7+(k.ax>12&&sp<22?40:0)+(k===me&&k.pd<-.3?-k.pd*sp*1.6:0));let n=0;while(k.eA>1&&n++<7){k.eA--;const q=RD()<.5?1:-1,a=sl>3?-Math.sign(vr)*-1:q,wx=k.x-f.x*.8*T+rx*q*.8*T,wz=k.z-f.z*.8*T+rz*q*.8*T,j=.35+sp*.012+sl*.05;
    if(w>.3){puff(wx,.25,wz,k.vx*.3+rx*a*(3+RD()*9)*j,(2.5+RD()*6)*j,k.vz*.3+rz*a*(3+RD()*9)*j,'water',.07+RD()*.13,.7,k.l);if(RD()<.6)puff(wx,.4,wz,k.vx*.35+rx*a*4*j,(2+RD()*2.5)*j,k.vz*.35+rz*a*4*j,'spray',(.5+RD()*.6)*(.6+j*.5),.55,k.l,5)}
    else puff(wx,.35,wz,k.vx*.2+(RD()-.5)*4,1.2+RD()*2*j,k.vz*.2+(RD()-.5)*4,'dust',(.6+RD()*.55)*(.6+j*.5),.75,k.l,.4)}
   if(k.dr&&k.ch>.65){const c=k.ch>2.5?3:k.ch>1.45?2:1;k.eB+=dt*p*(22+k.ch*26);n=0;while(k.eB>1&&n++<5){k.eB--;const q=RD()<.5?-1:1;puff(k.x-f.x*.95*T+rx*q*.85*T,.2,k.z-f.z*.95*T+rz*q*.85*T,k.vx*.55+(RD()-.5)*(5+c*3),2+RD()*(3+c*1.6),k.vz*.55+(RD()-.5)*(5+c*3),'s'+c,.10+c*.03+RD()*.05,.3+c*.08,k.l,24)}}

@@ -1,7 +1,7 @@
 // Chargement : matières, ciels, ville ; puis le jeu.
 const A={},COARSE=matchMedia('(pointer:coarse)').matches;
 let HQ=(()=>{try{const v=localStorage.getItem('mk_hq');return v===null?!COARSE:v==='1'}catch(e){return !COARSE}})();
-{const q=(s,t)=>{const e=document.querySelector(s);if(e)e.textContent=t};q('#menu header p',CIR.sous);q('#cine .a b',CIR.nom);q('#cine .a span',CIR.film);q('#tn','N° '+CIR.n);q('#tv',['BORDEAUX','LA DUNE','BIARRITZ','BAYONNE','LES LANDES','TOULOUSE'][CIR.n-1]);document.querySelectorAll('[data-c]').forEach(e=>e.style.display=e.dataset.c===CIRC?'':'none')}
+{const q=(s,t)=>{const e=document.querySelector(s);if(e)e.textContent=t};q('#menu header p',CIR.sous);q('#cine .a b',CIR.nom);q('#cine .a span',CIR.film);q('#tn','N° '+CIR.n);q('#tv',['BORDEAUX','LA DUNE','BIARRITZ','BAYONNE','LES LANDES','TOULOUSE','PIC DU MIDI'][CIR.n-1]);document.querySelectorAll('[data-c]').forEach(e=>e.style.display=e.dataset.c===CIRC?'':'none')}
 (async()=>{const btn=document.getElementById('start'),TOT=12403718-(CIRC==='bordeaux'?0:5332656);let got=0;const prog=n=>{got+=n;btn.textContent='Chargement '+Math.min(99,got/TOT*100|0)+' %'};
  const get=async(u,k)=>{const r=await fetch('assets/'+u);if(!r.ok)throw Error(u);if(!r.body||k==='json')return r[k]();const rd=r.body.getReader(),ps=[];for(;;){const{done,value}=await rd.read();if(done)break;ps.push(value);prog(value.length)}const b=new Blob(ps);return k==='blob'?b:b.arrayBuffer()};
  const img=async u=>createImageBitmap(await get(u,'blob'),{premultiplyAlpha:'none',colorSpaceConversion:'none'});

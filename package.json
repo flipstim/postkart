@@ -1,11 +1,11 @@
 {
   "name": "postkart",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 8000 --bind 127.0.0.1 --directory src",
-    "test": "node tests/courses.mjs && node tests/dune.mjs && node tests/biarritz.mjs && node tests/bayonne.mjs && node tests/landes.mjs && node tests/toulouse.mjs && node tests/pouvoirs.mjs && node tests/vitesse.mjs && node tests/ressenti.mjs && node tests/ecrans.mjs"
+    "test": "node tests/courses.mjs && node tests/dune.mjs && node tests/biarritz.mjs && node tests/bayonne.mjs && node tests/landes.mjs && node tests/toulouse.mjs && node tests/pic.mjs && node tests/obstacles.mjs && node tests/pouvoirs.mjs && node tests/vitesse.mjs && node tests/ressenti.mjs && node tests/ecrans.mjs"
   },
   "devDependencies": {
     "playwright": "^1.50.0"
