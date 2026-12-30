@@ -82,7 +82,17 @@ Object.assign(CIRCUITS,{pic:{n:7,nom:'Pic du Midi',ville:'Pic du Midi',script:'p
   cycle:[{id:'d',n:'Vent portant',t:15,wet:0,fog:0,vent:1,d:'Le vent porte : on peut voler depuis le sommet'},{id:'h',n:'Vent tombé',t:11,wet:0,fog:0,vent:0,d:'Le vent tombe : le tremplin du sommet ferme'},{id:'f',n:'Nuages',t:8,wet:0,fog:.22,vent:0,d:'Les nuages montent dans les lacets'}],
   sun:[.56,.60,.58],ombre:{r:[275,245],c:[-15,40,15]},
   pal:[{fog:[.66,.76,.88],mist:[.90,.93,.97],dir:[1,.93,.80],di:4.7,env:.72,night:0,gnd:[.50,.60,.72],k:.55149,su:.59519,st:1.45,sk:1.12,warm:[.42,.36,.26],exp:1.08,fd:.00105,bleu:1}]}});
-for(const c of['pilat','biarritz','bayonne','landes','toulouse','pic'])CIRCUITS[c].pal[1]=CIRCUITS[c].pal[0];
+Object.assign(CIRCUITS,{espelette:{n:8,nom:'Espelette',ville:'Espelette',script:'espelette',s:1,lim:-.6,eau:0,dip:.01,dur:1,entree:15,mer:-1e4,son:'cri',rac:'Par le fronton',
+  // demi-largeur du raccourci selon la distance au bout le plus proche : étroit aux entrées, large dans la cour
+  couloir:e=>8+9*Math.max(0,Math.min(1,(e-.12)/.10)),
+  cachet:'ESPELETTE',sous:'Le village et ses façades couvertes de piments. Sur la place, une partie de pelote déborde sur la piste.',film:'Espelette, un soir d’automne, à l’heure de la pelote',astuce:'Quand la partie s’arrête, coupe tout droit devant le fronton',jauge:['Cri','Cri'],
+  aide:'F : l’irrintzina, le cri basque qui arrête la partie et ouvre le fronton.',vide:'Dérape pour reprendre ton souffle',fin:'Tu reprends ton souffle',
+  // Place du fronton, rue de l'église, bas du village, colline des piments, retour par les champs
+  pts:[[44,66,10.4],[4,66,10.4],[-38,66,10.4],[-78,62,10.4],[-108,40,10.4],[-118,4,10.4],[-122,-36,12],[-112,-78,15],[-78,-104,17.4],[-36,-104,18],[4,-92,17],[44,-98,15.6],[82,-106,14],[105,-84,12.4],[107,-50,11],[110,-22,10.4],[124,6,10.5],[144,30,12],[172,38,15],[198,18,18.6],[214,-18,22],[246,-44,24],[284,-34,22.4],[302,4,19],[296,50,15],[268,88,13],[224,106,12],[180,104,11.4],[140,108,10.8],[106,88,10.5],[78,70,10.4]],cut:[[-118,2],[122,2]],
+  cycle:[{id:'d',n:'Partie',t:17,wet:0,fog:0,vent:0,d:'La partie reprend : gare à la pelote !'},{id:'h',n:'Pause',t:14,wet:0,fog:0,vent:1,d:'Pause : le fronton est ouvert'}],
+  sun:[-.60,.44,.56],ombre:{r:[325,225],c:[95,8,-10]},
+  pal:[{fog:[.80,.70,.58],mist:[.92,.80,.64],dir:[1,.72,.42],di:5.2,env:.66,night:0,gnd:[.42,.36,.28],k:.55149,su:.59519,st:1.35,sk:1.02,warm:[1.2,.66,.30],exp:1.08,fd:.00115,bleu:1}]}});
+for(const c of['pilat','biarritz','bayonne','landes','toulouse','pic','espelette'])CIRCUITS[c].pal[1]=CIRCUITS[c].pal[0];
 const CIRC=(()=>{let c=location.hash.slice(1);try{c=CIRCUITS[c]?c:JSON.parse(localStorage.getItem('mk_circ'))}catch(e){}return CIRCUITS[c]?c:'bordeaux'})(),CIR=CIRCUITS[CIRC];
 const S=CIR.s,PTS=CIR.pts,CUT=CIR.cut,CYCLE=CIR.cycle,LIM=HALF+CIR.lim;
 const BASIN={x:110*S,z0:0,z1:70*S}, TRAMZ=CIRC==='bordeaux'?-17*S:1e6;
