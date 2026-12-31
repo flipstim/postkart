@@ -9,7 +9,7 @@ for(const o of[{w:1280,h:720,cinema:true},{w:390,h:844,tactile:true},{w:844,h:39
     const c=await page.evaluate(()=>{const b=i=>document.getElementById(i).getBoundingClientRect();return[b('cbest').bottom<=b('go1').top+1,b('circ').top>=b('go1').bottom-1||b('circ').bottom<=b('carte').top+1]});if(c.includes(false))ko.push(`${nom}, carte ${id} : des textes se chevauchent`)}
   await page.evaluate(()=>document.querySelector(`#circ [data-i=${CIRC}]`).click());await page.click('#go1');
   // Second écran : les pilotes
-  for(let i=0;i<8;i++){await page.evaluate(i=>{document.querySelectorAll('#tabs button')[i].click();for(let i=0;i<20;i++)MK.tick(.033,false)},i);
+  for(let i=0;i<7;i++){await page.evaluate(i=>{document.querySelectorAll('#tabs button')[i].click();for(let i=0;i<20;i++)MK.tick(.033,false)},i);
     if(!i&&await page.evaluate(()=>[...document.querySelectorAll('#lvl button')].some(b=>b.scrollWidth>b.clientWidth)))ko.push(`${nom} : un nom de vitesse déborde`);
     for(const s of['#start','#retour','#tabs','#foot','#stats'])if(!await dedans(s))ko.push(`${nom}, pilote ${i} : ${s} sort de l'écran`);
     if(await page.evaluate(()=>document.querySelector('#menu header').getBoundingClientRect().bottom>document.getElementById('tabs').getBoundingClientRect().top))ko.push(`${nom}, pilote ${i} : le titre touche les portraits`)}
