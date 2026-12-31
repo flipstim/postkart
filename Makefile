@@ -13,6 +13,11 @@ help: ## Affiche cette aide
 run: ## Sert le jeu sur http://localhost:8000 (autre port : PORT=<port>)
 	@python3 -m http.server $(PORT) --bind 127.0.0.1 --directory src
 
+.PHONY: deps
+deps: ## Installe Playwright et son navigateur, pour les tests
+	@npm install --no-save --no-package-lock playwright
+	@npx playwright install chromium
+
 .PHONY: test
-test: ## Lance les tests (npm install && npx playwright install chromium avant la première fois)
-	@npm test
+test: ## Lance les tests (la première fois : make deps)
+	@set -e; for t in $(filter-out tests/page.mjs,$(wildcard tests/*.mjs)); do echo "== $$t"; node $$t; done
