@@ -19,7 +19,10 @@ const PILOTS=[
  {id:'maylis',name:'Maylis',full:'Maylis, parapentiste',txt:'Elle saute de la dune du Pilat comme d’autres prennent le bus. Vive et très légère : un choc l’envoie loin.',
   pow:'Thermique',ptxt:'elle plane au-dessus des karts et des obstacles, puis se pose avec un turbo.',max:45.2,acc:22.8,turn:1.97,fr:54,mass:.72,cd:17,col:'#e8682c',st:[60,84,97,28]}];
 const HY={maite:4.75,pack:3.85,bixente:4.0,merlot:4.1,fanfare:4.15,festayre:3.95,oihana:4.0,maylis:4.0},MY={maite:3.1,pack:2.6,bixente:2.6,merlot:2.6,fanfare:2.9,festayre:2.8,oihana:2.8,maylis:2.8};
-const LEVELS=[{n:'Balade',k:.89},{n:'Course',k:.965},{n:'Furie',k:1.02}];
+// Trois vitesses : v s'applique à tous les karts, k à l'allure des adversaires. Prioritaire est la vitesse de référence, celle pour laquelle les circuits sont dessinés.
+const LEVELS=[{n:'Éco',v:.82,k:.92},{n:'Prioritaire',v:1,k:.965},{n:'Express',v:1.2,k:.985}];
+// Un meilleur tour par circuit et par vitesse ; les noms sans suffixe, plus anciens, valent pour Prioritaire
+const cleTour=(c,l)=>(c==='bordeaux'?'best':'best_'+c)+['_eco','','_express'][l];
 // --- Circuits. pts : [x, z, hauteur, dévers], avant échelle s ; cut : entrée et sortie du raccourci ; lim : largeur roulable au-delà de la piste
 const CIRCUITS={
  bordeaux:{n:1,nom:'Miroir d’eau',ville:'Bordeaux',script:'bordeaux',s:1.7,lim:0,eau:1,

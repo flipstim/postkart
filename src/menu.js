@@ -10,9 +10,9 @@ const ECR=(()=>{const $=i=>document.getElementById(i),ids=Object.keys(CIRCUITS),
  const reprendre=()=>{try{sessionStorage.setItem('mk_ecran','pilote')}catch(e){}};
  $('circ').innerHTML=ids.map(i=>`<button data-i="${i}"><img src="${IMG}mini_${i}.webp" alt="" draggable="false"><span>${CIRCUITS[i].nom}</span></button>`).join('');
  $('tabs').innerHTML=PILOTS.map((p,j)=>`<button data-i="${j}" aria-label="${p.name}"><img src="${IMG}portrait_${p.id}.webp" alt="" draggable="false"><span>${p.name}</span></button>`).join('');
- function course(i,sens=0){id=i;const c=CIRCUITS[i],best=lire(i==='bordeaux'?'best':'best_'+i,null),ph=$('photo');
+ function course(i,sens=0){id=i;const c=CIRCUITS[i],l=Math.min(2,Math.max(0,lire('lvl',1)|0)),best=lire(cleTour(i,l),null),ph=$('photo');
   if(!ph.src.endsWith('carte_'+i+'.webp')){ph.src=IMG+'carte_'+i+'.webp';ph.alt='Photo du circuit '+c.nom;$('fond').style.backgroundImage=`url(${IMG}mini_${i}.webp)`;if(sens&&ph.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('carte').animate([{transform:`translateX(${sens*46}px) rotate(${sens*1.6}deg)`,opacity:.25},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})}
-  $('cnom').textContent=c.nom;$('cville').textContent=`Course ${c.n} sur ${ids.length}`+(c.ville===c.nom?'':', '+c.ville);$('cmot').textContent=c.sous;$('cast').lastElementChild.textContent=c.astuce+'.';$('cbest').lastElementChild.textContent=best?temps(best):'pas encore de temps';
+  $('cnom').textContent=c.nom;$('cville').textContent=`Course ${c.n} sur ${ids.length}`+(c.ville===c.nom?'':', '+c.ville);$('cmot').textContent=c.sous;$('cast').lastElementChild.textContent=c.astuce+'.';$('cbest').firstElementChild.textContent=`Ton meilleur tour en ${LEVELS[l].n} :`;$('cbest').lastElementChild.textContent=best?temps(best):'pas encore de temps';
   $('tn').textContent='N° '+c.n;$('tv').textContent=c.cachet;document.querySelectorAll('[data-c]').forEach(e=>e.style.display=e.dataset.c===i?'':'none');
   for(const b of $('circ').children)b.setAttribute('aria-pressed',b.dataset.i===i);centrer($('circ'))}
  function fiche(i){sel=i;const d=PILOTS[i];for(const b of $('tabs').children)b.setAttribute('aria-pressed',+b.dataset.i===i);$('who').firstElementChild.textContent=d.full;$('who').lastElementChild.innerHTML=`${d.txt} <b>${d.pow} :</b> ${d.ptxt}`;
