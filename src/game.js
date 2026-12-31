@@ -1,6 +1,6 @@
 // Boucle de jeu, conduite, adversaires, objets, interface.
 const $=i=>document.getElementById(i);
-let rnr;try{rnr=new THREE.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'})}catch(e){$('start').textContent='WebGL indisponible';throw e}
+let rnr;try{rnr=new THREE.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'})}catch(e){CHARGE.erreur('Cet appareil ne peut pas afficher la 3D.');throw e}
 rnr.toneMapping=THREE.NoToneMapping;rnr.shadowMap.enabled=true;rnr.shadowMap.type=THREE.PCFSoftShadowMap;bakeEnv(rnr);scene.traverse(o=>{for(const m of[].concat(o.material||[]))if(m.isMeshStandardMaterial)envMs.add(m)});toy.userData.ei=1.35;const post=new Post(rnr);
 const cam=new THREE.PerspectiveCamera(60,1,.7,4200),mcam=new THREE.PerspectiveCamera();
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('mk_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('mk_'+k,JSON.stringify(v))}catch(e){}}};
@@ -257,4 +257,4 @@ function ecoute(raw){const k=me,o=OR,race=mode==='race'&&intro<=0;if(!AU.ctx)ret
 const MK=window.MK={hold:false,tick,get K(){return K},ALL,hdDone,HDq,env,get me(){return me},get raceT(){return raceT},set auto(v){auto=v},CB,CAM,TPS,sol,figure,chute,choc,start,pick,flip,power,useItem,back};
 {const f=()=>{$('bA').textContent='Gaz : '+(touch.auto?'automatiques':'manuels');document.body.classList.toggle('agaz',!!touch.auto)};f();$('bA').onclick=()=>{touch.auto=touch.auto?0:1;store.set('gaz',touch.auto);f()}}
 $('bQ').textContent='Image : '+(HQ?'cinéma':'fluide');$('bQ').onclick=()=>{store.set('hq',HQ?0:1);ECR.reprendre();location.reload()};
-sel=ECR.sel;{const e=ECR.ecran;lineup();ECR.pret();ECR.aller(e)}$('start').disabled=false;$('start').textContent='Courir';hdNext();requestAnimationFrame(frame);
+sel=ECR.sel;lineup();hdNext();requestAnimationFrame(frame);

@@ -1,0 +1,17 @@
+// Page de chargement : elle couvre tout jusqu'à ce que le jeu soit prêt, avance sans reculer, tient sur chaque écran, et dit ce qui ne va pas.
+import {ouvrir,bilan} from './page.mjs';
+const ko=[];
+// note chaque avancée, et l'état du jeu au moment où la page s'efface
+const suivre=p=>p.addInitScript(()=>{window.J=[];const t=setInterval(()=>{if(typeof CHARGE==='undefined')return;clearInterval(t);const a=CHARGE.avance,f=CHARGE.fin;CHARGE.avance=(v,s)=>{a(v,s);J.push(+document.getElementById('chbar').getAttribute('aria-valuenow'))};CHARGE.fin=()=>{window.FIN={menu:!document.getElementById('course').hidden,images:[...document.querySelectorAll('#photo,#circ img,#tabs img')].every(i=>i.complete&&i.naturalWidth),vues:document.querySelectorAll('.et.vu').length};f()}},1)});
+for(const o of[{w:1280,h:720},{w:390,h:844,tactile:true},{w:360,h:640,tactile:true},{w:844,h:390,tactile:true},{w:820,h:1180,tactile:true},{w:1180,h:820,tactile:true}]){const nom=`${o.w}×${o.h}`,{page,erreurs,fermer}=await ouvrir({...o,avant:async p=>{await suivre(p);await p.route('**/game.js',async r=>{ // tout est chargé sauf le jeu : on mesure la page
+    const c=await p.evaluate(()=>{const B=e=>e.getBoundingClientRect(),k=[],R=document.getElementById('charge');if(B(R).width<innerWidth||B(R).height<innerHeight)k.push('la page ne couvre pas l’écran');
+      for(const e of R.querySelectorAll('h1,.ed,#chpc,#chou,.et .tb rect:first-child,.et text')){const b=B(e);if(b.left<6||b.top<6||b.right>innerWidth-6||b.bottom>innerHeight-6)k.push((e.textContent||e.closest('.et').dataset.i)+' sort de l’écran')}
+      const L=[...R.querySelectorAll('.et text'),R.querySelector('.ed'),R.querySelector('#chpc'),R.querySelector('#chou')].map(e=>[e.textContent,B(e)]);L.forEach(([n,a],i)=>L.slice(i+1).forEach(([m,b])=>{if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)k.push(n+' et '+m+' se chevauchent')}));return k});
+    ko.push(...c.map(x=>nom+' : '+x));await r.continue()})}});
+  const r=await page.evaluate(()=>({J,FIN}));if(r.J.some((v,i)=>i&&v<r.J[i-1])||r.J.at(-1)!==100||new Set(r.J).size<12)ko.push(`${nom} : avancement ${r.J.join(' ')}`);
+  if(!r.FIN.menu||!r.FIN.images||r.FIN.vues!==8)ko.push(`${nom} : la page s'efface trop tôt ${JSON.stringify(r.FIN)}`);ko.push(...erreurs.map(e=>nom+' : '+e));await fermer()}
+// un fichier manque, ou pas de 3D : un message et un bouton, jamais un écran figé
+for(const[nom,av,msg]of[['fichier absent',p=>p.route('**/lo_maite.json',r=>r.abort()),/connexion/],['script absent',p=>p.route('**/karts.js',r=>r.abort()),/connexion/],['sans 3D',p=>p.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null}),/3D/]]){
+  let t='';await Promise.race([ouvrir({w:360,h:640,tactile:true,avant:async p=>{await av(p);globalThis.P=p}}).then(()=>{t='ouvert'}).catch(()=>0),(async()=>{while(!globalThis.P)await new Promise(r=>setTimeout(r,100));await P.waitForFunction(()=>document.getElementById('chre')&&!document.getElementById('chre').hidden,null,{polling:200,timeout:60000});t=await P.evaluate(()=>document.getElementById('chou').textContent+' | '+document.getElementById('chbut').textContent+(document.querySelector('#charge h1').getBoundingClientRect().top<11||document.getElementById('chre').getBoundingClientRect().bottom>document.getElementById('chmap').getBoundingClientRect().top+30?' | déborde':''))})().catch(e=>{t=String(e)})]);
+  if(!/arrêté/.test(t)||!msg.test(t)||/déborde/.test(t))ko.push(`${nom} : ${t}`);globalThis.P=null}
+bilan('chargement',ko);process.exit();
