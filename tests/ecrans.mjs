@@ -1,5 +1,5 @@
 // Menu, course et classement s'affichent sans débordement sur ordinateur et téléphone, en « cinéma » et en « fluide ».
-import {ouvrir,bilan} from './page.mjs';
+import {ouvrir,bilan,charge} from './page.mjs';
 const ko=[];
 for(const o of[{w:1280,h:720,cinema:true},{w:390,h:844,tactile:true},{w:844,h:390,tactile:true},{w:1280,h:720,cinema:true,circuit:'pilat'},{w:360,h:640,tactile:true,circuit:'pilat'},{w:844,h:390,tactile:true,circuit:'pilat'},{w:1280,h:720,cinema:true,circuit:'biarritz'},{w:360,h:640,tactile:true,circuit:'biarritz'},{w:1280,h:720,cinema:true,circuit:'bayonne'},{w:360,h:640,tactile:true,circuit:'bayonne'},{w:1280,h:720,cinema:true,circuit:'landes'},{w:360,h:640,tactile:true,circuit:'landes'},{w:1280,h:720,cinema:true,circuit:'toulouse'},{w:360,h:640,tactile:true,circuit:'toulouse'},{w:844,h:390,tactile:true,circuit:'toulouse'},{w:1280,h:720,cinema:true,circuit:'pic'},{w:360,h:640,tactile:true,circuit:'pic'},{w:844,h:390,tactile:true,circuit:'pic'}]){const{page,erreurs,fermer}=await ouvrir(o),nom=`${o.circuit||'bordeaux'} ${o.w}×${o.h}`;
   const dedans=s=>page.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect();return r.width>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1},s);
@@ -20,9 +20,9 @@ for(const o of[{w:1280,h:720,cinema:true},{w:390,h:844,tactile:true},{w:844,h:39
   ko.push(...erreurs.map(e=>nom+' : '+e));await fermer()}
 // Au clavier : flèche, Entrée. La page se recharge avec le décor demandé et s'ouvre sur les pilotes ; le choix est retenu
 {const{page,erreurs,fermer}=await ouvrir();await page.keyboard.press('ArrowRight');await Promise.all([page.waitForEvent('load'),page.keyboard.press('Enter')]);
-  if(await page.evaluate(()=>document.getElementById('menu').hidden||!document.querySelectorAll('#tabs img').length))ko.push('les pilotes ne sont pas affichés pendant le chargement');
-  await page.keyboard.press('ArrowRight');const s=await page.evaluate(()=>ECR.sel);await page.waitForFunction('window.MK',null,{polling:200});
-  const r=await page.evaluate(()=>[CIRC,ECR.ecran,document.querySelector('#retour b').textContent,localStorage.getItem('mk_circ'),MK.ALL.indexOf(MK.me)===ECR.sel]);if(r.join()!=='pilat,pilote,Dune du Pilat,"pilat",true')ko.push('choix de la course : '+r);if(s!==1)ko.push('pilote choisi pendant le chargement : '+s);
+  if(await page.evaluate(()=>document.getElementById('chbut').textContent)!=='Prochaine course : la dune du Pilat')ko.push('la course choisie n’est pas annoncée pendant le chargement');
+  await charge(page);await page.keyboard.press('ArrowRight');
+  const r=await page.evaluate(()=>[CIRC,ECR.ecran,document.querySelector('#retour b').textContent,localStorage.getItem('mk_circ'),ECR.sel,MK.ALL.indexOf(MK.me)===ECR.sel]);if(r.join()!=='pilat,pilote,Dune du Pilat,"pilat",1,true')ko.push('choix de la course : '+r);
   await page.keyboard.press('Escape');if(await page.evaluate(()=>ECR.ecran)!=='course')ko.push('Échap ne revient pas aux courses');await page.keyboard.press('Enter');await page.keyboard.press('Enter');
   if(await page.evaluate(()=>!document.getElementById('menu').hidden||!document.getElementById('course').hidden))ko.push('le menu reste affiché en course');
   // Fin de course : on revient aux courses ou aux pilotes
