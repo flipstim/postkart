@@ -1,7 +1,7 @@
 // Chaque pouvoir se déclenche, vide sa jauge et produit son effet.
 import {ouvrir,bilan} from './page.mjs';
 const{page,erreurs,fermer}=await ouvrir(),ko=[];
-const effet={maite:'pwOn',pack:'pwOn',bixente:'pel',merlot:'fut',fanfare:'repousse',festayre:'vache',oihana:'ecarte',maylis:'vol'};
+const effet={maite:'pwOn',pack:'pwOn',bixente:'pel',merlot:'fut',festayre:'vache',oihana:'ecarte',maylis:'vol'};
 for(const[id,att]of Object.entries(effet)){const r=await page.evaluate(id=>{MK.pick(PILOTS.findIndex(p=>p.id===id));MK.start();endIntro();MK.auto=true;for(let i=0;i<300;i++)MK.tick(.033,false);
     const me=MK.me,o=MK.K.find(k=>k!==me);Object.assign(me,{sp:0,stone:0,pw:1,l:0});Object.assign(o,{x:me.x+6,z:me.z,l:0,slow:0,shield:0,fin:0});SHOTS.length=0;
     if(id==='oihana')Object.assign(o,{x:me.x+Math.sin(me.h)*8+Math.cos(me.h),z:me.z+Math.cos(me.h)*8-Math.sin(me.h),inv:0});const v0={x:o.vx,z:o.vz};MK.power(me);const jauge=me.pw;

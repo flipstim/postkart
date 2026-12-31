@@ -125,21 +125,6 @@ def rondes(s):
     t=s.t;v=Vol((-1.0,t.ye-.45,-.2),(1.0,t.ye+.45,1.5),.015);z=t.eye[0][2]+.30;ex=t.eye[0][0]
     for q in(-1,1):v.tor(A(q*(ex+.02),t.ye-.03,z),.215,.015,rot(.06,q*.10,0));v.cap(A(q*(ex+.235),t.ye+.02,z-.04),A(q*.80,t.ye+.05,.25),.014)
     v.tube(spl([A(-.095,t.ye+.0,z+.01),A(0,t.ye+.05,z+.05),A(.095,t.ye+.0,z+.01)],8),.014);s.vol(v,'#b08d3e','brass',2600)
-def fanfare():
-    s=Fig('fanfare');c,t=s.c,s.t;yh,yn,_=s.rep();sk='#94644a'
-    o=dict(peau=sk,rouge='#8f3f30',jaune='#a8744c',cerne='#5f3a34',levre='#8a4440',levk=.55,cheveu='#17100d',joues=.35,nez=.2,cernes=.6);s.visage(o,'#3a2313');s.cils('#0d0908',1.15,100);s.sourcils('#17100d',693,0.66,.10,.02,.0085)
-    n=1300;P,N=t.semis(lambda C,T:t.cuir(C),n,s.rg);hb=np.abs(P[:,1]-(t.ye+.80+.18*(P[:,2]-t.zc)*-1))
-    O,NN=t.pousse(P,N,lambda c_,n_,k:n_*1.1+np.stack([.15*np.sign(c_[:,0]),.10-.75*k+0*c_[:,0],-.25+0*c_[:,0]],1),s.rg.uniform(.45,.75,n),16,.10,.9,.02,(.050,3.6),s.rg);s.meche(O,NN,.050,'#221712',lo=.3);C0=s.grille((-1.6,t.ye-1.0,-1.8),(1.6,t.yt+.8,1.4),.05);X_,Y_,Z_=C0.P();C0.f=np.maximum(C0.d-(.09+.19*sm(.75,-.2,Z_-t.zc)+.12*sm(t.ye+.85,t.yt,Y_)),-(Y_-(t.ye+.62-1.35*np.clip(-(Z_-t.zc-.35),0,.75)))).astype(np.float32);C0.disp(lambda x,y,z:.09*(noise(x,y,z,5)-.5));vv=s.vol(C0,'#120c0a','felt',2600);toison(s,vv['X'],vv['N'],vv['T'],6500,'#251914',L=.115,part='head',w=.040)
-    b=s.grille((-1.3,t.ye,-1.6),(1.3,t.yt+.3,1.6),.026);X,Y,Z=b.P();h=Y-(t.ye+.66-.30*(Z-t.zc-.9));b.f=np.maximum(np.abs(b.d-.23)-.055,np.abs(h)*.9-.135).astype(np.float32);b.disp(lambda x,y,z:.012*np.sin(26*np.arctan2(x,z-t.zc)+9*y)+.02*(noise(x,y,z,4)-.5));s.vol(b,'#98202a','cloth',3400)
-    v=Vol((-1.1,t.ye-1.0,-.4),(1.1,t.ye,.5),.014);[v.tor(A(q*.83,t.ye-.62,.06),.11,.017,rot(0,q*1.1,0)) for q in(-1,1)];s.vol(v,'#c99a3c','brass',1200)
-    ch=c.tissu(**torse(yh,yn,1.86,-.1),off=.16,ease=1.045,kB=.25);s.drap(ch,'#7d1c27','cloth',16000);s.col(ch,'#7d1c27',(-.14,.40));s.col(ch,'#ddd6c8',(.10,.47),.32,.16);pa=c.tissu(**bas(yh),off=.14,ease=1.07);s.drap(pa,'#1c2539','cloth',7000);s.peaunue(lambda v,z,wa,wj:(wa>.5)&(z['bras']>1.74),o,8500);s.chaussures('#241a16','#100d0c',tige=.50,lacets='#c1923a',chaussette='#1c2539')
-    g=Vol(ch['X'].min(0)-.05,ch['X'].max(0)+.1,.0125)
-    for i in range(6):
-        y=yn-.62-i*.34;w=.62-.05*i;P_,N_=s.sur(ch,[(x,y+.05*np.cos(x*5),0) for x in np.linspace(-w,w,15)]);P_=P_+N_*.018;P_[1:-1]=(P_[:-2]+2*P_[1:-1]+P_[2:])/4;g.lock(spl(P_,40),.017,.012,2,16);[g.ell(P_[j]+N_[j]*.012,.036) for j in(0,14)];g.ell(P_[7]+N_[7]*.02,.032)
-    for q in(-1,1):
-        P_,N_=s.sur(ch,[(q*1.42,s.c.p.H['upperarm01.L'][1]+.35,0)]);sh=c.p.h('upperarm01'+('.L' if q>0 else '.R'))+A(q*.02,.245,.0);R=rot(0,0,-q*.38);g.ell(sh,A(.21,.040,.19),0,R)
-        for i in range(26):a=i/26*6.283;p=sh+R@A(np.cos(a)*.195,-.01,np.sin(a)*.175);g.cap(p,p+A(q*.02,-.13,0)+R@A(np.cos(a)*.015,0,np.sin(a)*.015),.014,.012)
-    s.vol(g,'#c1923a','brass',9000,'body',loc=False,lo=.16);return s
 def longs(s,n,col,lon,w,surf,ecart=.0,lo=.3,g=1.): # cheveux longs, rejetés en arrière, qui retombent sur les épaules
     t=s.t;P,N=t.semis(lambda C,T:t.cuir(C),n,s.rg);sd=np.where(P[:,0]>=.10,1.,-1.)*sm(-.75,.25,P[:,2]-t.zc);fr=np.clip(P[:,2]-t.zc,0,1);h=sm(t.ye+.2,t.yt-.1,P[:,1])
     def f(c_,n_,k):b=min(1,k*2.6);return np.stack([sd*(.75*(1-b)+.10),.20*h*(1-b)-1.05*b-.25*(1-h)*(1-b),-(.95*fr+.45)*(1-b)-.10],1)

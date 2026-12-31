@@ -10,15 +10,13 @@ const PILOTS=[
   pow:'But à la chistera',ptxt:'la pelote ricoche d’un bord à l’autre et touche deux karts.',max:46.6,acc:19,turn:1.78,fr:46,mass:1.15,cd:15,col:'#1d5a9c',st:[72,62,70,58]},
  {id:'merlot',name:'Merlot',full:'Merlot, maître de chai',txt:'Bourru, moustachu, perché sur son foudre de chêne. Très lourd, redoutable en ligne droite.',
   pow:'Trois barriques',ptxt:'elles roulent derrière lui et renversent les poursuivants.',max:49.2,acc:15.5,turn:1.6,fr:31,mass:1.9,cd:17,col:'#6d2136',st:[94,34,40,98]},
- {id:'fanfare',name:'Fanfare',full:'Fanfare, soubassophone',txt:'Elle mène la banda des fêtes de Bayonne. Équilibrée, impossible à ignorer.',
-  pow:'Coup de cuivre',ptxt:'une note énorme repousse tous les karts autour d’elle.',max:45.9,acc:20,turn:1.84,fr:44,mass:1,cd:14,col:'#d9a441',st:[67,66,78,48]},
  {id:'festayre',name:'Festayre',full:'Festayre',txt:'Tout en blanc, foulard rouge au cou, enceintes à fond. Vif, jamais fatigué.',
   pow:'Lâcher de vachette',ptxt:'une vache landaise fonce sur la piste et bouscule tout devant lui.',max:45.4,acc:22.5,turn:1.9,fr:48,mass:.9,cd:18,col:'#e9e2d2',st:[64,80,88,42]},
  {id:'oihana',name:'Oihana',full:'Oihana, surfeuse',txt:'Reine de la Côte des Basques, cheveux salés et pieds nus. Glisse mieux que les autres, manque de poids.',
   pow:'La série',ptxt:'une vague la porte et rejette sur les côtés les karts devant elle.',max:45.7,acc:21.5,turn:1.93,fr:41,mass:.85,cd:16,col:'#1f8a93',st:[65,74,92,38]},
  {id:'maylis',name:'Maylis',full:'Maylis, parapentiste',txt:'Elle saute de la dune du Pilat comme d’autres prennent le bus. Vive et très légère : un choc l’envoie loin.',
   pow:'Thermique',ptxt:'elle plane au-dessus des karts et des obstacles, puis se pose avec un turbo.',max:45.2,acc:22.8,turn:1.97,fr:54,mass:.72,cd:17,col:'#e8682c',st:[60,84,97,28]}];
-const HY={maite:4.75,pack:3.85,bixente:4.0,merlot:4.1,fanfare:4.15,festayre:3.95,oihana:4.0,maylis:4.0},MY={maite:3.1,pack:2.6,bixente:2.6,merlot:2.6,fanfare:2.9,festayre:2.8,oihana:2.8,maylis:2.8};
+const HY={maite:4.75,pack:3.85,bixente:4.0,merlot:4.1,festayre:3.95,oihana:4.0,maylis:4.0},MY={maite:3.1,pack:2.6,bixente:2.6,merlot:2.6,festayre:2.8,oihana:2.8,maylis:2.8};
 // Trois vitesses : v s'applique à tous les karts, k à l'allure des adversaires. Prioritaire est la vitesse de référence, celle pour laquelle les circuits sont dessinés.
 const LEVELS=[{n:'Éco',v:.82,k:.92},{n:'Prioritaire',v:1,k:.965},{n:'Express',v:1.2,k:.985}];
 // Un meilleur tour par circuit et par vitesse ; les noms sans suffixe, plus anciens, valent pour Prioritaire
