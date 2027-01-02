@@ -98,7 +98,11 @@ Object.assign(CIRCUITS,{espelette:{n:8,nom:'Espelette',ville:'Espelette',script:
 for(const c of['pilat','hossegor','bayonne','landes','toulouse','pic','espelette'])CIRCUITS[c].pal[1]=CIRCUITS[c].pal[0];
 // À chaque circuit son pilote : proposé d'office quand on choisit la course, et adversaire le plus coriace quand on ne le prend pas
 const CHEZ={bordeaux:'merlot',pilat:'maylis',hossegor:'oihana',bayonne:'festayre',landes:'maite',toulouse:'pack',pic:'stella',espelette:'bixente'};
-const CIRC=(()=>{let c=location.hash.slice(1);try{c=CIRCUITS[c]?c:JSON.parse(localStorage.getItem('mk_circ'))}catch(e){}return CIRCUITS[c]?c:'bordeaux'})(),CIR=CIRCUITS[CIRC];
+// Coupes : deux fois quatre courses, dans l'ordre du voyage. BAREME : points de la première à la dernière place
+const COUPES=[{id:'ocean',n:'Coupe de l’Océan',c:['bordeaux','pilat','hossegor','bayonne']},{id:'terres',n:'Coupe des Terres',c:['landes','toulouse','pic','espelette']}],BAREME=[10,8,6,5,4,3,2,1];
+// Coupe en cours, si elle est lisible et complète ; elle décide alors du circuit (coupe.js s'occupe du reste)
+const coupeLue=(()=>{try{const e=JSON.parse(sessionStorage.getItem('mk_coupe')),ids=PILOTS.map(p=>p.id);return e&&COUPES[e.c]&&['pilote','grille','fini'].includes(e.ph)&&[0,1,2,3].includes(e.i)&&Array.isArray(e.res)&&e.res.every(o=>Array.isArray(o)&&o.length===ids.length&&ids.every(i=>o.includes(i)))&&(e.ph==='pilote'||ids.includes(e.p)&&LEVELS[e.l]&&e.res.length===(e.ph==='fini'?4:e.i))?e:null}catch(x){return null}})();
+const CIRC=(()=>{if(coupeLue)return COUPES[coupeLue.c].c[coupeLue.i];let c=location.hash.slice(1);try{c=CIRCUITS[c]?c:JSON.parse(localStorage.getItem('mk_circ'))}catch(e){}return CIRCUITS[c]?c:'bordeaux'})(),CIR=CIRCUITS[CIRC];
 const S=CIR.s,PTS=CIR.pts,CUT=CIR.cut,CYCLE=CIR.cycle,LIM=HALF+CIR.lim;
 const BASIN={x:110*S,z0:0,z1:70*S}, TRAMZ=CIRC==='bordeaux'?-17*S:1e6;
 const ICON={
