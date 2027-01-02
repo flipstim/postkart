@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/flipstim/postkart/compare/v0.2.0...v0.3.0) (2027-01-02)
+
+
+### 🚀 Features
+
+* add a time trial against the ghost of the best lap ([#39](https://github.com/flipstim/postkart/issues/39)) ([66df65c](https://github.com/flipstim/postkart/commit/66df65ccf55e526c3c97a9ab00d313bed235c55c))
+
 ## [0.2.0](https://github.com/flipstim/postkart/compare/v0.1.0...v0.2.0) (2027-01-02)
 
 
