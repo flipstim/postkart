@@ -1,7 +1,7 @@
 // Socle commun à tous les circuits : tracé, lumière, ciel, matières, eau du miroir.
 // Hauteur du sol et eau : plats à Bordeaux, redéfinis par chaque circuit
 let sol=()=>0,mouille=(x,z)=>inBasin(x,z)?env.wet:0,surMonde=()=>{};
-// Passage ouvert sans surf ni reflet (la plage de Biarritz à marée basse)
+// Passage ouvert sans surf ni reflet (la plage de Hossegor à marée basse)
 let passe=()=>false;
 // Bêtes lâchées sur la piste, que les adversaires contournent : {s, d}
 let BETES=[];

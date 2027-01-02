@@ -31,7 +31,7 @@ function ocean(ZR){const W=512,H=384,D=new Uint16Array(W*H*4);for(let j=0;j<H;j+
  vec3 a=mix(vec3(.16,.40,.34),vec3(.030,.205,.235),smoothstep(.2,2.6,de));a=mix(a,vec3(.010,.070,.125),smoothstep(2.2,7.5,de));a=mix(a,vec3(.010,.060,.110),smoothstep(-700.,-900.,p.y));
  // houle qui déferle en approchant, puis nappe d'écume
  float n=vn(p*.35+uT*.10)*.55+vn(p*1.6-uT*.25)*.30+vn(p*4.3)*.15,ph=h*3.1+uT*.85+vn(vec2(p.x*.018,uT*.05))*4.;float cr=pow(.5+.5*sin(ph),9.)*smoothstep(4.6,2.2,de)*smoothstep(.15,.9,de)*smoothstep(.30,.55,vn(vec2(p.x*.03+uT*.04,floor(ph/6.283)*3.)));float bo=max(smoothstep(.10,.0,de)*.95,smoothstep(.50,.04,de)*smoothstep(.44,.66,n+.12*smoothstep(.25,.02,de))*.85);float ec=clamp(cr*smoothstep(.25,.6,n+.25)+bo,0.,1.);
- a=mix(a,vec3(.86,.89,.88),ec);diffuseColor=vec4(a,clamp(smoothstep(-.03,.42,de)*.80+smoothstep(.8,3.,de)*.2+ec,0.,1.)*smoothstep(-.035,.015,de));float gR=mix(.10+.10*smoothstep(80.,500.,ds),.8,ec);`)
+ ${CIR.lagune?'ec*=mix(.0,1.,smoothstep(-52.,-64.,p.y));':''}a=mix(a,vec3(.86,.89,.88),ec);diffuseColor=vec4(a,clamp(smoothstep(-.03,.42,de)*.80+smoothstep(.8,3.,de)*.2+ec,0.,1.)*smoothstep(-.035,.015,de));float gR=mix(.10+.10*smoothstep(80.,500.,ds),.8,ec);`)
   .replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;')
   .replace('#include <normal_fragment_maps>',`{vec2 p=vW.xz;float k=2.6*exp(-length(vViewPosition)*.0045)+.16;float h0=wv(p);vec2 g=vec2(wv(p+vec2(.35,0.))-h0,wv(p+vec2(0.,.35))-h0)*k;normal=normalize(normal+(viewMatrix*vec4(-g.x,0.,-g.y,0.)).xyz);}`)};
  const e=new THREE.Mesh(new THREE.PlaneGeometry(6000,3400),merM);e.rotation.x=-PI/2;e.position.z=-1700+ZR+8;e.renderOrder=0;scene.add(e);merM.userData.e=e}

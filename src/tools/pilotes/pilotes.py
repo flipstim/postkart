@@ -121,12 +121,12 @@ def casquette(s):
     t=s.t;yb=t.ye+.56;g=s.grille((-1.35,yb-.35,-1.5),(1.35,t.yt+.5,1.7),.032);X,Y,Z=g.P();g.f=np.maximum(g.d-.07,-(Y-(yb+.06*(Z-t.zc)))).astype(np.float32);R=rot(.16,0,0);cc=A(0,t.yt-.22,t.zc+.10);g.ell(cc,A(.98,.30,1.12),.14,R).ell(cc+A(0,-.16,.45),A(.72,.17,.55),.12,R)
     g.disp(lambda x,y,z:.012*np.minimum(1,np.abs(np.sin(4*np.arctan2(x,z-t.zc)))*7)*(y>yb+.35)+.030*(noise(x,y,z,2.2)-.5)+.010*(noise(x,y,z,6)-.5)).ell(cc+A(0,.32,-.06),A(.06,.035,.06));tw=lambda W:.78+.30*(((W[:,0]*7%1<.10)|(W[:,2]*7%1<.10))*.6+.4*noise(W[:,0]*20,W[:,1]*20,W[:,2]*20,1.));s.vol(g,'#6b5d49','felt',7000,shade=tw,lo=.15)
     v=s.grille((-1.,yb-.35,.2),(1.,yb+.45,1.95),.024);X,Y,Z=v.P();b=np.zeros_like(v.f)+.45;v.f=b.astype(np.float32);zf=t.V[(abs(t.V[:,0])<.1)&(abs(t.V[:,1]-yb)<.1)][:,2].max();v.ell(A(0,yb+.10,zf+.10),A(.74,.055,.46),0,rot(.30,0,0)).cut(lambda x,y,z:.04-v.d,.02);s.vol(v,'#5c4f3d','felt',1500)
-def rondes(s):
+def rondes(s,r=.215,ep=.015,col='#b08d3e',pm='brass'):
     t=s.t;v=Vol((-1.0,t.ye-.45,-.2),(1.0,t.ye+.45,1.5),.015);z=t.eye[0][2]+.30;ex=t.eye[0][0]
-    for q in(-1,1):v.tor(A(q*(ex+.02),t.ye-.03,z),.215,.015,rot(.06,q*.10,0));v.cap(A(q*(ex+.235),t.ye+.02,z-.04),A(q*.80,t.ye+.05,.25),.014)
-    v.tube(spl([A(-.095,t.ye+.0,z+.01),A(0,t.ye+.05,z+.05),A(.095,t.ye+.0,z+.01)],8),.014);s.vol(v,'#b08d3e','brass',2600)
-def longs(s,n,col,lon,w,surf,ecart=.0,lo=.3,g=1.): # cheveux longs, rejetés en arrière, qui retombent sur les épaules
-    t=s.t;P,N=t.semis(lambda C,T:t.cuir(C),n,s.rg);sd=np.where(P[:,0]>=.10,1.,-1.)*sm(-.75,.25,P[:,2]-t.zc);fr=np.clip(P[:,2]-t.zc,0,1);h=sm(t.ye+.2,t.yt-.1,P[:,1])
+    for q in(-1,1):v.tor(A(q*(ex+.02),t.ye-.03,z),r,ep,rot(.06,q*.10,0));v.cap(A(q*(ex+.02+r),t.ye+.02,z-.04),A(q*.80,t.ye+.05,.25),ep*.93)
+    v.tube(spl([A(-(ex+.02-r)-.01,t.ye+.0,z+.01),A(0,t.ye+.05,z+.05),A(ex+.02-r+.01,t.ye+.0,z+.01)],8),ep*.93);s.vol(v,col,pm,2600)
+def longs(s,n,col,lon,w,surf,ecart=.0,lo=.3,g=1.,haut=9): # cheveux longs, rejetés en arrière, qui retombent sur les épaules
+    t=s.t;P,N=t.semis(lambda C,T:t.cuir(C)*(C[:,1]<t.ye+haut),n,s.rg);sd=np.where(P[:,0]>=.10,1.,-1.)*sm(-.75,.25,P[:,2]-t.zc);fr=np.clip(P[:,2]-t.zc,0,1);h=sm(t.ye+.2,t.yt-.1,P[:,1])
     def f(c_,n_,k):b=min(1,k*2.6);return np.stack([sd*(.75*(1-b)+.10),.20*h*(1-b)-1.05*b-.25*(1-h)*(1-b),-(.95*fr+.45)*(1-b)-.10],1)
     L=lon*(.62+.38*h)*s.rg.uniform(.82,1.08,n);O,NN=t.pousse(P,N,f,L,13,.06+.10*s.rg.random(n)*h,.10,.02,(.040*g,2.0),s.rg);ok=~((O[:,3:,2]>t.zc-.12)&(O[:,3:,1]<t.ye-.62)&(np.abs(O[:,3:,0])<.66)).any(1);O,NN=O[ok],NN[ok];O=t.L(O);NN=t.ND(NN);X=np.vstack([x['X'] for x in surf]);Nn=np.vstack([normals(x['X'],tris(x['Q'])) for x in surf]);kd=cKDTree(X);sh=O.shape;Q=O.reshape(-1,3)
     for _ in range(3):d,j=kd.query(Q);sd_=np.einsum('ij,ij->i',Q-X[j],Nn[j]);Q=Q+Nn[j]*np.where(d<.45,np.clip(.035+.05*s.rg.random(len(Q))-sd_,0,.2),0)[:,None]
@@ -203,5 +203,33 @@ def casque_vol(s): # coque ouverte, oreilles couvertes, visière courte, jugulai
     for q in(-1,1):
         x=t.V[(abs(t.V[:,1]-t.ye+.12)<.2)&(abs(t.V[:,2]-t.zc)<.3)][:,0];x=q*abs(x).max();cq=A(x*1.0+q*.10,t.ye-.12,t.zc+.02);d_.ell(cq,A(.13,.36,.34),.03,rot(0,q*.12,0));b_.ell(cq+A(q*.10,0,0),A(.05,.17,.17),0,rot(0,q*.12,0))
     s.vol(d_,'#17818a','paint',2200);s.vol(b_,'#d9582c','paint',900)
+def stella(): # astronome : bonnet à pompon, grosses lunettes, doudoune bleu nuit
+    s=Fig('stella');c,t=s.c,s.t;yh,yn,_=s.rep();sk='#dba98a'
+    o=dict(peau=sk,rouge='#c9604c',levre='#b45a58',levk=.62,cheveu='#241713',joues=.55,nez=.40,cernes=.5,cuirk=.85);s.visage(o,'#54351f');s.cils('#140d0a',1.15,100);s.dents();s.sourcils('#281915',693,.72,.10,.03,.0085)
+    ch=c.tissu(**torse(yh,yn,1.86,-.42),off=lambda q,z,wa,wj:.20+.075*np.abs(np.sin(np.where(wa>.5,z['bras']*7.5,(q[:,1]-yh)*4.6)))**.6,ease=1.07,kB=.3)
+    # boudins de la doudoune : bandes horizontales sur le buste, anneaux sur les manches
+    r=ch['r'];H1=c.p.H['upperarm01.L'];H2=c.p.H['wrist.L'];ax=(H2-H1)/np.linalg.norm(H2-H1);q=np.abs(r[:,0]);br=(np.stack([q,r[:,1],r[:,2]],1)-H1)@ax;m=sm(-.05,.45,br)*(r[:,1]>yh+1.6);f=lambda u:np.abs(np.sin(u))**.45-.55
+    ch['X']=ch['X']+normals(ch['X'],tris(ch['Q']))*(.10*((1-m)*f((r[:,1]-yh)*4.9)+m*f(br*4.9+.4)))[:,None];s.drap(ch,'#26356b','soft',30000)
+    s.col(ch,'#26356b',(-.14,.46),.32,.34,pm='soft')
+    pa=c.tissu(**bas(yh),off=.12,ease=1.05);s.drap(pa,'#2d3036','denim',8000)
+    for k0,k1 in((1.80,1.93),):
+        b=c.tissu(lambda v,z,wa,wj:(wa>.5)&(z['bras']>k0-.14)&(z['bras']<k1+.14),coupe=[('bras',k0),('bras',k1)],off=.235,ease=1.0,kB=.3,g=0,pas=10,pin=lambda q,z,wa,wj:.9+0*wa,bruit=0);s.drap(b,'#d9a233','knit',2600)
+    # mitaines moutarde, bout des doigts nu pour régler l'oculaire
+    s.peaunue(lambda v,z,wa,wj:(wa>.5)&(z['bras']>1.72),o,9500);m=s.p[-1];_,i=cKDTree(c.X[:13380]).query(m['X']);d=W[:13380,[BI[b] for b in BN if b.startswith('finger') and b[8] in'23']].sum(1)[i];g=sm(.62,.42,d)[:,None];m['C']=m['C']*(1-g)+hx('#d9a233')*g;m['X']=m['X']+m['N']*g*.016
+    s.chaussures('#6b4428','#ded6c6',tige=.42,lacets='#d9a233',garde='#d8ccb4',chaussette='#d9a233')
+    s.foulard('#d9a233',.24,1.20,(-.16,.50),.36,pm='knit',sur=[ch])
+    # cheveux bruns aux épaules, mèches devant les oreilles
+    longs(s,3200,'#2c1c16',1.55,.052,[ch],haut=.80);longs(s,800,'#4a2e20',1.5,.034,[ch],lo=.35,g=1.2,haut=.80)
+    P,N=t.semis(lambda C,T:t.cuir(C)*(C[:,2]>.30)*(np.abs(C[:,0])>.30)*(C[:,1]<t.ye+.85),150,s.rg);q=np.sign(P[:,0]);O,NN=t.pousse(P,N,lambda c_,n_,k:np.stack([q*(.55-.45*k),-1+0*q,.10+0*q],1),s.rg.uniform(.8,1.25,150),9,.06,.3,.08,(.03,1.3),s.rg);s.meche(O,NN,.040,'#35211a',lo=.8)
+    rondes(s,.262,.030,'#16181d','paint');bonnet(s);return s
+def bonnet(s,laine='#26356b',revers='#d9a233',pompon='#efe6d4'):
+    t=s.t;yb=t.ye+.66;g=s.grille((-1.35,yb-.5,-1.6),(1.35,t.yt+.75,1.6),.028);X,Y,Z=g.P();r=.10+.20*sm(t.yt-.35,t.yt+.25,Y);g.f=np.clip(np.maximum(g.d-r,-(Y-(yb+.28*(Z-t.zc)))*.8),-.4,.45).astype(np.float32)
+    az=lambda x,z:np.arctan2(x,z-t.zc);g.disp(lambda x,y,z:.022*np.abs(np.sin(19*az(x,z)))*np.clip((t.yt+.25-y)*2,0,1)+.02*(noise(x,y,z,2.2)-.5));s.vol(g,laine,'knit',7000,lo=.16)
+    b=s.grille((-1.35,yb-.55,-1.6),(1.35,yb+.95,1.6),.026);X,Y,Z=b.P();h=Y-(yb+.10+.28*(Z-t.zc));b.f=np.clip(np.maximum(np.abs(b.d-.145)-.062,np.abs(h)-.185),-.4,.45).astype(np.float32);b.disp(lambda x,y,z:.020*np.abs(np.sin(21*az(x,z)))+.012*(noise(x,y,z,3)-.5));s.vol(b,revers,'knit',5200,lo=.16)
+    p=A(0,t.yt+.50,t.zc-.06);v=Vol(p-.5,p+.5,.03);v.ell(p,A(.27,.25,.27)).disp(lambda x,y,z:.05*(noise(x,y,z,6.)-.5));q=s.vol(v,pompon,'wool',1500);n=3000;i=s.rg.integers(0,len(q['X']),n);P,N=q['X'][i],q['N'][i]+s.rg.normal(0,.22,(n,3));N/=np.linalg.norm(N,axis=1)[:,None];L=s.rg.uniform(.07,.115,n)[:,None];s.meche(np.stack([P-N*.03]+[P+N*L*u+s.rg.normal(0,.008,(n,3))*u for u in(.35,.7,1.)],1),np.repeat(N[:,None],4,1),.030,'#f6eedd',loc=False,lo=.35)
+    # étoile cousue sur le revers
+    zf=t.V[(abs(t.V[:,0])<.12)&(abs(t.V[:,1]-yb-.35)<.12)&(t.V[:,2]>0)][:,2].max()+.22;e=A(0,yb+.10+.28*(zf-t.zc),zf);v=Vol(e-.26,e+.26,.012)
+    for i in range(5):a=i*2*np.pi/5;v.cap(e,e+A(np.sin(a)*.125,np.cos(a)*.125,-.005),.058,.012,.01)
+    s.vol(v,'#f4ecd8','felt',900)
 if __name__=='__main__':
     for n in sys.argv[1:]:t0=time.time();globals()[n]().ecrire();print(n,round(time.time()-t0,1),'s')
