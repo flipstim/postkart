@@ -1,0 +1,30 @@
+// Contre-la-montre : on court seul, le meilleur tour devient un fantôme que le tour suivant rejoue au même endroit au même instant, un fantôme par vitesse, rien ne le touche.
+import {ouvrir,bilan,charge} from './page.mjs';
+const ko=[],ok=(c,m)=>{if(!c)ko.push(m)};
+for(const o of[{w:1280,h:720,circuit:'pic'},{w:360,h:640,tactile:true,circuit:'hossegor'},{w:844,h:390,tactile:true,circuit:'bordeaux'}]){const nom=`${o.w}×${o.h}`,{page,erreurs,fermer}=await ouvrir(o);
+  const dedans=async(...l)=>{for(const s of l)ok(await page.evaluate(s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+1},s),`${nom} : ${s} déborde`)};
+  await page.click('#genre [data-g=chrono]');await dedans('#genre','#carte','#cnom','#cbest','#go1');ok(await page.evaluate(()=>{const b=i=>document.getElementById(i).getBoundingClientRect(),g=b('genre'),c=b('cnom');return g.bottom<=c.top+1||g.right<=c.left||g.left>=c.right}),`${nom} : le choix du mode couvre le nom de la course`);
+  ok(/pas encore/.test(await page.textContent('#cbest')),`${nom} : un fantôme existe déjà`);await page.click('#go1');ok(/Chrono/.test(await page.textContent('#menu h2')),`${nom} : l'écran des pilotes ne dit pas le mode`);
+  // première manche : pas de fantôme au premier tour
+  const a=await page.evaluate(()=>{MK.pick(6);MK.start();endIntro();MK.auto=true;let vu=0,caisses=0,duo=0;for(let i=0;i<12000&&document.getElementById('end').hidden;i++){MK.tick(.0167,false);const k=MK.me;if(k.lap===1&&FK&&FK.on)vu=1;if(k.lap===2&&FK&&FK.on)duo++;if(BOX.some(b=>b.e.visible)||k.it||k.pw>0)caisses=1}
+    const m=TOURS.reduce((a,t,i)=>t.t<TOURS[a].t?i:a,0);const MT=TOURS[m].t;return{n:MK.K.length,vu,duo,caisses,tours:TOURS.length,m:MT,garde:CHRONO.lire(CIRC,1)?.t,p:CHRONO.lire(CIRC,1)?.p,lignes:document.querySelectorAll('#end li').length,poids:localStorage.getItem(CHRONO.cle(CIRC,1)).length}});
+  ok(a.n===1,`${nom} : ${a.n} karts en piste`);ok(!a.caisses,`${nom} : des objets ou un pouvoir restent`);ok(!a.vu&&a.duo>100,`${nom} : fantôme au premier tour ou absent au deuxième`);ok(a.tours===3&&a.lignes===3,`${nom} : ${a.tours} tours notés`);ok(Math.abs(a.garde-a.m)<.002&&a.p==='maylis',`${nom} : le fantôme gardé n'est pas le meilleur tour`);ok(a.poids<30000,`${nom} : un fantôme pèse ${a.poids} caractères`);await dedans('#end>div');
+  // deuxième manche, après un rechargement : le fantôme est retrouvé, avance sans saut, et l'écart affiché est juste
+  await page.reload();await charge(page);
+  await page.click('#genre [data-g=chrono]');ok(!/pas encore/.test(await page.textContent('#cbest')),`${nom} : le fantôme n'est pas annoncé au menu`);await page.click('#go1');
+  const b=await page.evaluate(()=>{MK.pick(1);MK.start();endIntro();MK.auto=true;const T0=FANT.t,pilote=FK.def.id;let n=0,ec=0,saute=0,px=null,pire=0;
+    for(let i=0;i<4000&&MK.me.lap<2;i++){MK.tick(.0167,false);if(!FK.on||MK.me.lap!==1)continue;n++;if(px){const d=Math.hypot(FK.x-px[0],FK.z-px[1]);pire=Math.max(pire,d);if(d>3)saute++}px=[FK.x,FK.z];const e=ecartF(MK.me);if(e!==null)ec=e}
+    return{n,T0,ec,saute,pire,tour:TOURS[0],pilote,hud:document.getElementById('pos').textContent}});
+  ok(b.n>200&&!b.saute,`${nom} : le fantôme saute, ${JSON.stringify(b)}`);ok(b.pilote==='maylis',`${nom} : fantôme de ${b.pilote}`);ok(Math.abs(b.ec-(b.tour.t-b.T0))<.35,`${nom} : écart affiché ${b.ec}, écart réel ${b.tour.t-b.T0}`);
+  // un kart arrêté sur le passage du fantôme ne bouge pas
+  const c=await page.evaluate(()=>{const k=MK.me;MK.auto=false;const s=[];for(let i=0;i<30;i++){MK.tick(.0167,false);Object.assign(k,{x:FK.x,z:FK.z,vx:0,vz:0,v:0});const x=k.x,z=k.z;MK.tick(.0167,false);s.push(Math.hypot(k.x-x,k.z-z)+(k.sp>0?9:0))}return Math.max(...s)});ok(c<.6,`${nom} : le fantôme pousse le joueur de ${c} m`);
+  // une autre vitesse n'a pas ce fantôme ; un relevé abîmé est ignoré ; les adversaires reviennent hors chrono
+  const d=await page.evaluate(()=>{document.getElementById('bPause').click();document.getElementById('quit').click();document.querySelectorAll('#lvl button')[2].click();MK.start();endIntro();const v=FANT;MK.pick(1);const cle=CHRONO.cle(CIRC,2);localStorage.setItem(cle,'{"t":12,"p":"maylis","d":[1,2,"x"]}');const ab=CHRONO.lire(CIRC,2);localStorage.removeItem(cle);return{v,ab}});ok(d.v===null,`${nom} : fantôme d'une autre vitesse`);ok(d.ab===null,`${nom} : relevé abîmé accepté`);
+  const e=await page.evaluate(()=>{document.getElementById('bPause').click();document.getElementById('quit').click();document.getElementById('retour').click();document.querySelector('#genre [data-g=course]').click();document.getElementById('go1').click();MK.start();endIntro();while(cdn>0)MK.tick(.033,false);for(let i=0;i<200;i++)MK.tick(.033,false);return[MK.K.length,BOX.some(b=>b.e.visible),!!(FK&&FK.m.g.visible),document.body.classList.contains('chrono'),MK.me.pw>0]});ok(e.join()==='8,true,false,false,true',`${nom} : la course normale garde des traces du chrono, ${e}`);
+  ko.push(...erreurs.map(x=>nom+' : '+x));await fermer()}
+// Le relevé suit la vraie trajectoire au décimètre près
+{const{page,erreurs,fermer}=await ouvrir({circuit:'landes'});await page.click('#genre [data-g=chrono]');await page.click('#go1');
+  const r=await page.evaluate(()=>{MK.start();endIntro();MK.auto=true;const pos=[];for(let i=0;i<9000&&MK.me.lap<2;i++){MK.tick(.0167,false);if(MK.me.lap===1)pos.push([MK.me.lapT,MK.me.x,MK.me.z])}
+    const garde=CHRONO.lire(CIRC,1).t;let pire=0,n=0;for(let i=0;i<9000&&MK.me.lap===2&&FK.on;i++){const t=MK.me.lapT;let j=pos.findIndex(p=>p[0]>=t);if(j>0){const[a,b]=[pos[j-1],pos[j]],u=(t-a[0])/(b[0]-a[0]||1);pire=Math.max(pire,Math.hypot(FK.x-a[1]-(b[1]-a[1])*u,FK.z-a[2]-(b[2]-a[2])*u));n++}MK.tick(.0167,false)}return{pire,n,t:TOURS[0].t,garde}});
+  ok(r.n>300&&r.pire<1,`le fantôme s'écarte de ${r.pire.toFixed(2)} m de la vraie trajectoire (${r.n} relevés)`);ok(Math.abs(r.t-r.garde)<.002,'temps du fantôme');ko.push(...erreurs);await fermer()}
+bilan('chrono',ko);
