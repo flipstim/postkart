@@ -17,7 +17,7 @@ const CHARGE=(()=>{const $=i=>document.getElementById(i),page=$('charge'),carte=
  return{// v de 0 à 1 ; saute : le navigateur va être occupé, on place le kart tout de suite
   avance(v,saute){if(fini)return;p=Math.max(p,Math.min(1,v));if(saute||calme)vu=p;voir()},
   // la destination choisie dans le menu est marquée sur la carte
-  vers(i){const e=page.querySelector(`.et[data-i="${i}"]`);if(e)e.classList.add('but');$('chbut').textContent=e?'Prochaine course : '+e.dataset.n:'';$('chbut').hidden=!e},
+  vers(i,t='Prochaine course'){const e=page.querySelector(`.et[data-i="${i}"]`);if(e)e.classList.add('but');$('chbut').textContent=e?t+' : '+e.dataset.n:'';$('chbut').hidden=!e},
   erreur(msg){if(fini)return;fini=true;page.setAttribute('role','alert');page.classList.add('arret');$('chou').textContent='Le chargement s’est arrêté';$('chpc').hidden=true;$('chbut').hidden=false;$('chbut').textContent=msg||'Vérifie ta connexion, puis réessaie.';$('chre').hidden=false;kart.classList.add('panne')},
   fin(){if(fini)return;p=vu=1;voir();fini=true;removeEventListener('resize',taille);page.classList.add('fini');setTimeout(()=>page.remove(),700)}}})();
 document.getElementById('chre').onclick=()=>location.reload();
