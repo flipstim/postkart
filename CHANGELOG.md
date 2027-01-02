@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.0](https://github.com/flipstim/postkart/compare/v0.1.0...v0.2.0) (2027-01-02)
+
+
+### 🚀 Features
+
+* add cups of four races and a real loading map ([#38](https://github.com/flipstim/postkart/issues/38)) ([f22bdfa](https://github.com/flipstim/postkart/commit/f22bdfad7d577f74a584a2ac7682150bce9ebe6e))
+* add Stella and the Hossegor race, one driver per race ([#37](https://github.com/flipstim/postkart/issues/37)) ([9dfffe6](https://github.com/flipstim/postkart/commit/9dfffe6bcbd32eea6e9b7f76c120801d8197da1b))
+* add the South-West edition loading page ([#21](https://github.com/flipstim/postkart/issues/21)) ([6a67834](https://github.com/flipstim/postkart/commit/6a6783472e64948bf92fad9671074d9175eeffe2))
+* remove the driver Fanfare ([#34](https://github.com/flipstim/postkart/issues/34)) ([130f514](https://github.com/flipstim/postkart/commit/130f5148685ba4b597164991599074da41871dd3))
+
+
+### 🚨 Maintenance
+
+* remove package.json ([#33](https://github.com/flipstim/postkart/issues/33)) ([823e640](https://github.com/flipstim/postkart/commit/823e6400c5f9468e85f702d3adeb9d2eaf211c9a))
+
 ## 0.1.0 (2026-12-31)
 
 
