@@ -3,6 +3,9 @@
 
 PORT ?= 8000
 
+# Version de Playwright pour les tests, en local et sur GitHub
+PLAYWRIGHT ?= 1.63.0
+
 .DEFAULT_GOAL := help
 
 .PHONY: help
@@ -15,7 +18,7 @@ run: ## Sert le jeu sur http://localhost:8000 (autre port : PORT=<port>)
 
 .PHONY: deps
 deps: ## Installe Playwright et son navigateur, pour les tests
-	@npm install --no-save --no-package-lock playwright
+	@npm install --no-save --no-package-lock playwright@$(PLAYWRIGHT)
 	@npx playwright install chromium
 
 .PHONY: test
