@@ -1,7 +1,7 @@
 // Menu, course et classement s'affichent sans débordement sur ordinateur et téléphone, en « cinéma » et en « fluide ».
 import {ouvrir,bilan,charge} from './page.mjs';
 const ko=[];
-for(const o of[{w:1280,h:720,cinema:true},{w:390,h:844,tactile:true},{w:844,h:390,tactile:true},{w:1280,h:720,cinema:true,circuit:'pilat'},{w:360,h:640,tactile:true,circuit:'pilat'},{w:844,h:390,tactile:true,circuit:'pilat'},{w:1280,h:720,cinema:true,circuit:'biarritz'},{w:360,h:640,tactile:true,circuit:'biarritz'},{w:1280,h:720,cinema:true,circuit:'bayonne'},{w:360,h:640,tactile:true,circuit:'bayonne'},{w:1280,h:720,cinema:true,circuit:'landes'},{w:360,h:640,tactile:true,circuit:'landes'},{w:1280,h:720,cinema:true,circuit:'toulouse'},{w:360,h:640,tactile:true,circuit:'toulouse'},{w:844,h:390,tactile:true,circuit:'toulouse'},{w:1280,h:720,cinema:true,circuit:'pic'},{w:360,h:640,tactile:true,circuit:'pic'},{w:844,h:390,tactile:true,circuit:'pic'}]){const{page,erreurs,fermer}=await ouvrir(o),nom=`${o.circuit||'bordeaux'} ${o.w}×${o.h}`;
+for(const o of[{w:1280,h:720,cinema:true},{w:390,h:844,tactile:true},{w:844,h:390,tactile:true},{w:1280,h:720,cinema:true,circuit:'pilat'},{w:360,h:640,tactile:true,circuit:'pilat'},{w:844,h:390,tactile:true,circuit:'pilat'},{w:1280,h:720,cinema:true,circuit:'hossegor'},{w:360,h:640,tactile:true,circuit:'hossegor'},{w:1280,h:720,cinema:true,circuit:'bayonne'},{w:360,h:640,tactile:true,circuit:'bayonne'},{w:1280,h:720,cinema:true,circuit:'landes'},{w:360,h:640,tactile:true,circuit:'landes'},{w:1280,h:720,cinema:true,circuit:'toulouse'},{w:360,h:640,tactile:true,circuit:'toulouse'},{w:844,h:390,tactile:true,circuit:'toulouse'},{w:1280,h:720,cinema:true,circuit:'pic'},{w:360,h:640,tactile:true,circuit:'pic'},{w:844,h:390,tactile:true,circuit:'pic'}]){const{page,erreurs,fermer}=await ouvrir(o),nom=`${o.circuit||'bordeaux'} ${o.w}×${o.h}`;
   const dedans=s=>page.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect();return r.width>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1},s);
   // Premier écran : la course et sa photo, pour tous les circuits
   for(const id of await page.evaluate(()=>Object.keys(CIRCUITS))){await page.evaluate(id=>document.querySelector(`#circ [data-i=${id}]`).click(),id);await page.waitForFunction(id=>{const i=document.getElementById('photo');return i.complete&&i.naturalWidth===1280&&i.src.includes('carte_'+id)},id,{polling:50});await page.evaluate(()=>document.getElementById('carte').getAnimations().forEach(a=>a.finish()));
@@ -9,7 +9,7 @@ for(const o of[{w:1280,h:720,cinema:true},{w:390,h:844,tactile:true},{w:844,h:39
     const c=await page.evaluate(()=>{const b=i=>document.getElementById(i).getBoundingClientRect();return[b('cbest').bottom<=b('go1').top+1,b('circ').top>=b('go1').bottom-1||b('circ').bottom<=b('carte').top+1]});if(c.includes(false))ko.push(`${nom}, carte ${id} : des textes se chevauchent`)}
   await page.evaluate(()=>document.querySelector(`#circ [data-i=${CIRC}]`).click());await page.click('#go1');
   // Second écran : les pilotes
-  for(let i=0;i<7;i++){await page.evaluate(i=>{document.querySelectorAll('#tabs button')[i].click();for(let i=0;i<20;i++)MK.tick(.033,false)},i);
+  for(let i=0;i<8;i++){await page.evaluate(i=>{document.querySelectorAll('#tabs button')[i].click();for(let i=0;i<20;i++)MK.tick(.033,false)},i);
     if(!i&&await page.evaluate(()=>[...document.querySelectorAll('#lvl button')].some(b=>b.scrollWidth>b.clientWidth)))ko.push(`${nom} : un nom de vitesse déborde`);
     for(const s of['#start','#retour','#tabs','#foot','#stats'])if(!await dedans(s))ko.push(`${nom}, pilote ${i} : ${s} sort de l'écran`);
     if(await page.evaluate(()=>document.querySelector('#menu header').getBoundingClientRect().bottom>document.getElementById('tabs').getBoundingClientRect().top))ko.push(`${nom}, pilote ${i} : le titre touche les portraits`)}
@@ -22,7 +22,8 @@ for(const o of[{w:1280,h:720,cinema:true},{w:390,h:844,tactile:true},{w:844,h:39
 {const{page,erreurs,fermer}=await ouvrir();await page.keyboard.press('ArrowRight');await Promise.all([page.waitForEvent('load'),page.keyboard.press('Enter')]);
   if(await page.evaluate(()=>document.getElementById('chbut').textContent)!=='Prochaine course : la dune du Pilat')ko.push('la course choisie n’est pas annoncée pendant le chargement');
   await charge(page);await page.keyboard.press('ArrowRight');
-  const r=await page.evaluate(()=>[CIRC,ECR.ecran,document.querySelector('#retour b').textContent,localStorage.getItem('mk_circ'),ECR.sel,MK.ALL.indexOf(MK.me)===ECR.sel]);if(r.join()!=='pilat,pilote,Dune du Pilat,"pilat",1,true')ko.push('choix de la course : '+r);
+  // Maylis, pilote du Pilat, est proposée d'office ; la flèche passe à la suivante
+  const r=await page.evaluate(()=>[CIRC,ECR.ecran,document.querySelector('#retour b').textContent,localStorage.getItem('mk_circ'),ECR.sel,MK.ALL.indexOf(MK.me)===ECR.sel]);if(r.join()!=='pilat,pilote,Dune du Pilat,"pilat",7,true')ko.push('choix de la course : '+r);
   await page.keyboard.press('Escape');if(await page.evaluate(()=>ECR.ecran)!=='course')ko.push('Échap ne revient pas aux courses');await page.keyboard.press('Enter');await page.keyboard.press('Enter');
   if(await page.evaluate(()=>!document.getElementById('menu').hidden||!document.getElementById('course').hidden))ko.push('le menu reste affiché en course');
   // Fin de course : on revient aux courses ou aux pilotes

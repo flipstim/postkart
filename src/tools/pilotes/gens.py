@@ -9,7 +9,8 @@ P=dict(
  merlot=dict(sexe={'male':1},age=.86,muscle=0,poids=.85,det={**sourire(.7,0),'head/head-round':.6,'head/head-fat-incr':.55,'nose/nose-volume-incr':.9,'nose/nose-point-width-incr':.9,'nose/nose-width3-incr':.6,'cheek/L-cheek-volume-incr':.75,'eyes/L-eye-bag-incr':.5,'neck/neck-double-incr':.7,X+'eyebrows-LR-inner-up':.45,'ears/L-ear-scale-incr':.35}),
  festayre=dict(sexe={'male':1},age=.0,muscle=.35,poids=-.1,det={**sourire(.9,1.0),X+'eyebrows-LR-up':.45,'head/head-oval':.3,'chin/chin-prominent-incr':.2,'nose/nose-scale-vert-incr':.15,'nose/nose-greek-incr':.3,'cheek/L-cheek-bones-incr':.3,'eyes/L-eye-scale-incr':.35}),
  oihana=dict(sexe={'female':1},age=.10,muscle=.45,poids=-.25,det={**sourire(.85,.95),'head/head-oval':.35,'head/head-diamond':.35,'cheek/L-cheek-bones-incr':.65,'nose/nose-scale-horiz-decr':.15,'nose/nose-hump-incr':.12,'nose/nose-point-up':.25,'eyes/L-eye-scale-incr':.5,'chin/chin-prominent-incr':.15,'chin/chin-width-decr':.15,'mouth/mouth-scale-horiz-incr':.25,'mouth/mouth-upperlip-volume-incr':.25,'mouth/mouth-lowerlip-volume-incr':.3,X+'eyebrows-LR-up':.25}),
- maylis=dict(sexe={'female':1},age=.05,muscle=.3,poids=-.12,det={**sourire(.95,1.0),'head/head-oval':.2,'head/head-round':.35,'cheek/L-cheek-bones-incr':.45,'cheek/L-cheek-volume-incr':.45,'nose/nose-point-up':.4,'nose/nose-scale-horiz-decr':.25,'nose/nose-scale-vert-decr':.35,'eyes/L-eye-scale-incr':.6,'chin/chin-width-decr':.2,'chin/chin-prominent-incr':.1,'mouth/mouth-scale-horiz-incr':.35,'mouth/mouth-lowerlip-volume-incr':.3,X+'eyebrows-LR-up':.4}))
+ maylis=dict(sexe={'female':1},age=.05,muscle=.3,poids=-.12,det={**sourire(.95,1.0),'head/head-oval':.2,'head/head-round':.35,'cheek/L-cheek-bones-incr':.45,'cheek/L-cheek-volume-incr':.45,'nose/nose-point-up':.4,'nose/nose-scale-horiz-decr':.25,'nose/nose-scale-vert-decr':.35,'eyes/L-eye-scale-incr':.6,'chin/chin-width-decr':.2,'chin/chin-prominent-incr':.1,'mouth/mouth-scale-horiz-incr':.35,'mouth/mouth-lowerlip-volume-incr':.3,X+'eyebrows-LR-up':.4}),
+ stella=dict(sexe={'female':1},age=.12,muscle=.1,poids=.05,det={**sourire(.80,.55),'head/head-oval':.45,'cheek/L-cheek-bones-incr':.40,'cheek/L-cheek-volume-incr':.30,'nose/nose-scale-horiz-decr':.20,'nose/nose-point-up':.20,'nose/nose-scale-vert-decr':.15,'eyes/L-eye-scale-incr':.45,'chin/chin-width-decr':.30,'chin/chin-prominent-incr':.10,'mouth/mouth-upperlip-volume-incr':.30,'mouth/mouth-lowerlip-volume-incr':.35,X+'eyebrows-LR-up':.45}))
 # Assise dans le kart : hanche, pieds, volant (centre, rayon), échelle ; tête et mains légèrement agrandies pour rester lisibles en course.
 S=dict( # siege : hauteur du coussin ; foot : cheville ; ouv : ouverture des genoux (0 = vers le haut, 1 = sur le côté)
  maite=dict(s=.300,siege=3.05,z=-.56,foot=(.36,3.12,.78),ouv=1.9,vol=(3.92,.92,.42),lean=.15,head=1.24,main=1.12),
@@ -18,7 +19,8 @@ S=dict( # siege : hauteur du coussin ; foot : cheville ; ouv : ouverture des gen
  merlot=dict(s=.345,siege=1.42,z=-.62,foot=(.34,.98,1.45),ouv=.25,vol=(2.86,.98,.42),lean=.12,head=1.24,main=1.08),
  festayre=dict(s=.325,siege=1.51,z=-.58,foot=(.44,1.60,1.05),ouv=1.4,vol=(2.78,1.05,.42),lean=.12,head=1.24,main=1.10),
  oihana=dict(s=.320,siege=1.52,z=-.62,foot=(.44,1.60,1.42),ouv=1.6,vol=(2.80,1.04,.41),lean=.12,head=1.24,main=1.10),
- maylis=dict(s=.318,siege=1.44,z=-.66,foot=(.36,1.50,1.50),ouv=.9,vol=(2.74,1.02,.40),lean=.05,head=1.24,main=1.10))
+ maylis=dict(s=.318,siege=1.44,z=-.66,foot=(.36,1.50,1.50),ouv=.9,vol=(2.74,1.02,.40),lean=.05,head=1.24,main=1.10),
+ stella=dict(s=.318,siege=1.46,z=-.62,foot=(.40,1.52,1.34),ouv=1.1,vol=(2.76,1.04,.41),lean=.10,head=1.24,main=1.10))
 TH=.55;UP=A(0,np.cos(TH),np.sin(TH));NF=A(0,-np.sin(TH),np.cos(TH))
 def asseoir(n,v=None):
     p=P[n];o=S[n]

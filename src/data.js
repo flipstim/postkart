@@ -12,11 +12,13 @@ const PILOTS=[
   pow:'Trois barriques',ptxt:'elles roulent derrière lui et renversent les poursuivants.',max:49.2,acc:15.5,turn:1.6,fr:31,mass:1.9,cd:17,col:'#6d2136',st:[94,34,40,98]},
  {id:'festayre',name:'Festayre',full:'Festayre',txt:'Tout en blanc, foulard rouge au cou, enceintes à fond. Vif, jamais fatigué.',
   pow:'Lâcher de vachette',ptxt:'une vache landaise fonce sur la piste et bouscule tout devant lui.',max:45.4,acc:22.5,turn:1.9,fr:48,mass:.9,cd:18,col:'#e9e2d2',st:[64,80,88,42]},
- {id:'oihana',name:'Oihana',full:'Oihana, surfeuse',txt:'Reine de la Côte des Basques, cheveux salés et pieds nus. Glisse mieux que les autres, manque de poids.',
+ {id:'oihana',name:'Oihana',full:'Oihana, surfeuse',txt:'Elle surfe la Gravière été comme hiver, cheveux salés et pieds nus. Glisse mieux que les autres, manque de poids.',
   pow:'La série',ptxt:'une vague la porte et rejette sur les côtés les karts devant elle.',max:45.7,acc:21.5,turn:1.93,fr:41,mass:.85,cd:16,col:'#1f8a93',st:[65,74,92,38]},
  {id:'maylis',name:'Maylis',full:'Maylis, parapentiste',txt:'Elle saute de la dune du Pilat comme d’autres prennent le bus. Vive et très légère : un choc l’envoie loin.',
-  pow:'Thermique',ptxt:'elle plane au-dessus des karts et des obstacles, puis se pose avec un turbo.',max:45.2,acc:22.8,turn:1.97,fr:54,mass:.72,cd:17,col:'#e8682c',st:[60,84,97,28]}];
-const HY={maite:4.75,pack:3.85,bixente:4.0,merlot:4.1,festayre:3.95,oihana:4.0,maylis:4.0},MY={maite:3.1,pack:2.6,bixente:2.6,merlot:2.6,festayre:2.8,oihana:2.8,maylis:2.8};
+  pow:'Thermique',ptxt:'elle plane au-dessus des karts et des obstacles, puis se pose avec un turbo.',max:45.2,acc:22.8,turn:1.97,fr:54,mass:.72,cd:17,col:'#e8682c',st:[60,84,97,28]},
+ {id:'stella',name:'Stella',full:'Stella, astronome',txt:'Elle veille à l’observatoire du Pic du Midi, bonnet sur les oreilles et thermos à portée de main. Précise et régulière, jamais pressée au départ.',
+  pow:'Pluie d’étoiles',ptxt:'une étoile filante tombe sur chacun des trois karts devant elle.',max:46.9,acc:18.6,turn:1.84,fr:47,mass:1.05,cd:18,col:'#e0b040',st:[76,58,78,52]}];
+const HY={maite:4.75,pack:3.85,bixente:4.0,merlot:4.1,festayre:3.95,oihana:4.0,maylis:4.0,stella:4.0},MY={maite:3.1,pack:2.6,bixente:2.6,merlot:2.6,festayre:2.8,oihana:2.8,maylis:2.8,stella:2.8};
 // Trois vitesses : v s'applique à tous les karts, k à l'allure des adversaires. Prioritaire est la vitesse de référence, celle pour laquelle les circuits sont dessinés.
 const LEVELS=[{n:'Éco',v:.82,k:.92},{n:'Prioritaire',v:1,k:.965},{n:'Express',v:1.2,k:.985}];
 // Un meilleur tour par circuit et par vitesse ; les noms sans suffixe, plus anciens, valent pour Prioritaire
@@ -40,12 +42,12 @@ const CIRCUITS={
   cycle:[{id:'d',n:'Calme',t:15,wet:0,fog:0,vent:0,d:'Le vent tombe'},{id:'f',n:'Vent de sable',t:11,wet:0,fog:.20,vent:1,d:'Le vent se lève : il te pousse et déplace les bosses'}],
   sun:[-.52,.56,.60],ombre:{r:[300,250],c:[10,20,-25]},
   pal:[{fog:[.56,.68,.82],mist:[.86,.74,.56],dir:[1,.90,.74],di:4.4,env:.74,night:0,gnd:[.44,.47,.50],k:.55149,su:.59519,st:1.35,sk:1.05,warm:[.55,.42,.26],exp:1.10,fd:.00062,bleu:1}]},
- biarritz:{n:3,nom:'Biarritz',ville:'Biarritz',script:'biarritz',s:1,lim:1.5,dur:1,entree:48,eau:0,dip:3.6,mer:-104,rac:'Par la plage',
-  cachet:'BIARRITZ',sous:'La Grande Plage s’ouvre à marée basse et se referme quand la mer monte.',film:'La Grande Plage, un soir de grande marée',astuce:'À marée basse, coupe par la plage, devant le casino',jauge:['Surf','Surf'],
+ hossegor:{n:3,nom:'Hossegor',ville:'Hossegor',script:'hossegor',s:1,lim:1.5,dur:1,entree:48,eau:0,dip:3.6,mer:-104,lagune:1,lac:[106,4,84,31],eaux:[[-178,-110,-152,120]],rac:'Par la plage',
+  cachet:'HOSSEGOR',sous:'Le front de mer, la longue estacade de bois au-dessus des vagues, puis les villas et les pins autour du lac.',film:'Hossegor, un soir de grande marée',astuce:'À marée basse, coupe par la plage, devant le Sporting-Casino',jauge:['Surf','Surf'],
   aide:'F : surf, pour traverser la plage quand la mer est haute.',
-  // Promenade, tour du casino, plateau de l'Atalaye, passerelle, Rocher de la Vierge, montée en ville, phare, descente vers la plage
-  pts:[[104,-82,5.8],[76,-79,5.6],[40,-78,5.6],[10,-66,6],[-2,-34,7.4],[-22,-6,8.6],[-56,2,9.4],[-88,-12,9],[-102,-44,7.4],[-116,-80,6.4],[-150,-108,10],[-190,-128,15],[-224,-162,16.6],[-246,-204,17],[-264,-252,17.4],[-276,-292,17.6],[-306,-308,17.6],[-337,-293,17.6],[-345,-258,17.4],[-330,-210,17],[-306,-158,16.4],[-284,-112,18],[-262,-66,23],[-236,-18,29.5],[-190,26,35],[-126,48,37.5],[-60,60,38],[14,60,36.5],[84,52,37],[150,46,41],[206,28,45.5],[236,-12,46],[234,-60,39],[212,-98,27.5],[172,-108,14.5],[136,-93,7.4]],cut:[[54,-79],[-119,-84]],
-  ponts:[[-229,-170,-263,-246],[-341,-236,-303,-150]],
+  // Front de mer, place des Landais, estacade de Capbreton et son feu, pont du canal, pins, rive du lac, dune
+  pts:[[104,-82,5.7],[76,-80,5.6],[40,-78,5.6],[10,-66,6],[-2,-34,6.6],[-22,-6,7],[-56,2,7.2],[-88,-12,7],[-102,-44,6.8],[-116,-80,7],[-150,-108,7.4],[-190,-128,7.5],[-224,-162,7.5],[-246,-204,7.5],[-264,-252,7.8],[-276,-292,8],[-306,-308,8],[-337,-293,8],[-345,-258,8],[-330,-210,7.6],[-306,-158,7.5],[-284,-112,7.4],[-262,-66,7.4],[-236,-18,8.4],[-190,26,9.2],[-126,50,10],[-60,64,13.5],[14,66,10],[84,70,13],[150,64,10.5],[202,44,14],[232,12,18],[240,-24,15],[222,-58,9.4],[188,-76,6.4],[146,-83,5.8]],cut:[[54,-79],[-119,-84]],
+  ponts:[[-130,-93,-287,-118],[-187,28,-143,44]],
   cycle:[{id:'b',n:'Marée basse',t:17,wet:0,fog:0,vent:0,d:'La mer se retire : la plage est ouverte'},{id:'h',n:'Marée haute',t:15,wet:0,fog:0,vent:1,d:'La mer monte : il faut surfer pour traverser la plage'}],
   sun:[-.62,.50,-.60],ombre:{r:[355,245],c:[-45,15,-95]},
   pal:[{fog:[.70,.72,.76],mist:[.86,.80,.74],dir:[1,.78,.50],di:4.9,env:.70,night:0,gnd:[.40,.42,.44],k:.55149,su:.59519,st:1.35,sk:1.05,warm:[1.05,.60,.28],exp:1.08,fd:.00058,bleu:1}]}};
@@ -93,7 +95,9 @@ Object.assign(CIRCUITS,{espelette:{n:8,nom:'Espelette',ville:'Espelette',script:
   cycle:[{id:'d',n:'Partie',t:17,wet:0,fog:0,vent:0,d:'La partie reprend : gare à la pelote !'},{id:'h',n:'Pause',t:14,wet:0,fog:0,vent:1,d:'Pause : le fronton est ouvert'}],
   sun:[-.60,.44,.56],ombre:{r:[325,225],c:[95,8,-10]},
   pal:[{fog:[.80,.70,.58],mist:[.92,.80,.64],dir:[1,.72,.42],di:5.2,env:.66,night:0,gnd:[.42,.36,.28],k:.55149,su:.59519,st:1.35,sk:1.02,warm:[1.2,.66,.30],exp:1.08,fd:.00115,bleu:1}]}});
-for(const c of['pilat','biarritz','bayonne','landes','toulouse','pic','espelette'])CIRCUITS[c].pal[1]=CIRCUITS[c].pal[0];
+for(const c of['pilat','hossegor','bayonne','landes','toulouse','pic','espelette'])CIRCUITS[c].pal[1]=CIRCUITS[c].pal[0];
+// À chaque circuit son pilote : proposé d'office quand on choisit la course, et adversaire le plus coriace quand on ne le prend pas
+const CHEZ={bordeaux:'merlot',pilat:'maylis',hossegor:'oihana',bayonne:'festayre',landes:'maite',toulouse:'pack',pic:'stella',espelette:'bixente'};
 const CIRC=(()=>{let c=location.hash.slice(1);try{c=CIRCUITS[c]?c:JSON.parse(localStorage.getItem('mk_circ'))}catch(e){}return CIRCUITS[c]?c:'bordeaux'})(),CIR=CIRCUITS[CIRC];
 const S=CIR.s,PTS=CIR.pts,CUT=CIR.cut,CYCLE=CIR.cycle,LIM=HALF+CIR.lim;
 const BASIN={x:110*S,z0:0,z1:70*S}, TRAMZ=CIRC==='bordeaux'?-17*S:1e6;
