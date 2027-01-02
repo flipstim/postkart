@@ -6,12 +6,12 @@ const r=await page.evaluate(()=>{const o={},seul=()=>{MK.pick(6);MK.start();endI
   // Une course entière : sauts, réceptions, surf, sable mou, vagues
   MK.pick(6);MK.start();endIntro();MK.auto=true;Object.assign(o,{saut:0,surf:0,mou:0,eau:0,sous:0,h0:1e9,h1:-1e9});
   for(let i=0;i<6000&&!K.every(k=>k.fin);i++){MK.tick(.033,false);for(const k of K){o.saut=Math.max(o.saut,k.y);if(k.surf)o.surf++;if(k.mou)o.mou++;if(mouille(k.x,k.z)>.5)o.eau++;if(k.y<-.01)o.sous++;o.h0=Math.min(o.h0,k.g);o.h1=Math.max(o.h1,k.g)}}
-  o.finis=K.filter(k=>k.fin).length;MK.auto=false;
+  o.finis=K.filter(k=>k.fin).length;o.pilotes=K.length;MK.auto=false;
   // Vent : à l'arrêt, cinq secondes de rafales poussent le kart sur la dune
   const der=v=>{const k=seul();pose(k,.36);env.vent=v;let t=0;for(let i=0;i<150;i++){k.vx=k.vz=0;souffle(1/30);t+=Math.hypot(k.vx,k.vz)}return t/150};o.calme=der(0);o.rafale=der(1);env.vent=0;
   return o});
 console.log(JSON.stringify(r));
-if(r.finis!==8)ko.push(`${r.finis} pilotes à l'arrivée`);
+if(r.finis!==r.pilotes)ko.push(`${r.finis} pilotes sur ${r.pilotes} à l'arrivée`);
 if(r.h1-r.h0<25)ko.push('pas assez de relief');
 if(r.saut<2)ko.push('aucun saut sur les crêtes');
 if(!r.surf)ko.push('personne ne surfe');
